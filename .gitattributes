@@ -1,0 +1,18 @@
+# Giữ nguyên định dạng file khi đưa lên/tải về từ GitHub.
+# Script PowerShell và .bat phải xuống dòng kiểu Windows (CRLF),
+# nếu không Windows PowerShell 5.1 có thể chạy sai hoặc hiện lỗi tiếng Việt.
+*.ps1   text eol=crlf
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.txt   text eol=crlf
+*.md    text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+
+# File nhị phân: không bao giờ sửa
+*.jpg   binary
+*.png   binary
+*.gif   binary
+*.mp4   binary
+*.zip   binary
+*.lnk   binary

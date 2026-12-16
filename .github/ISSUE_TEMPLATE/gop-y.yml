@@ -1,0 +1,15 @@
+name: 💡 Góp ý tính năng / Feature request
+description: Đề xuất tính năng mới hoặc cải tiến. / Suggest a new feature or improvement.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Bạn muốn tool làm được gì? / What would you like?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Vì sao cần? / Why?
+      description: Bạn đang gặp khó khăn gì khi dùng tool?
