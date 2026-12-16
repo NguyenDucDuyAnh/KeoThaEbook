@@ -1,0 +1,17 @@
+# File tool tự tạo khi chạy trên máy người dùng
+calibre-path.txt
+KeoThaEbook.log
+*.lnk
+*.stktmp
+
+# File đóng gói và file thử
+*.zip
+dist/
+tests/out/
+
+# Rác của hệ điều hành / trình soạn thảo
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+*.bak

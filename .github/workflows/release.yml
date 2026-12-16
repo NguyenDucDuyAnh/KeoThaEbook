@@ -1,0 +1,42 @@
+# Khi tác giả bấm "Publish release" với tag dạng v1.6, GitHub tự đóng gói
+# file zip cho người dùng và đính kèm vào Release đó.
+name: Release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check tag matches $Version in the script
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          ver=$(grep -oP "^\\\$Version = '\K[\d.]+" KeoThaEbook.ps1)
+          echo "tag=$tag script=$ver"
+          if [ "$tag" != "$ver" ]; then
+            echo "::error::Tag v$tag does not match \$Version '$ver' in KeoThaEbook.ps1"
+            exit 1
+          fi
+          # .gitattributes must have given the Windows files CRLF line endings
+          if grep -qP '[^\r]$' KeoThaEbook.ps1 KeoThaEbook.bat; then
+            echo "::error::KeoThaEbook.ps1/.bat are not CRLF"; exit 1
+          fi
+
+      - name: Build zip
+        run: |
+          name="KeoThaEbook-v${GITHUB_REF_NAME#v}.zip"
+          zip -X "$name" KeoThaEbook.ps1 KeoThaEbook.bat README.md CHANGELOG.md LICENSE.txt ung-ho.jpg
+          unzip -l "$name"
+          echo "ZIP=$name" >> "$GITHUB_ENV"
+
+      - name: Attach zip to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$GITHUB_REF_NAME" "$ZIP" --clobber

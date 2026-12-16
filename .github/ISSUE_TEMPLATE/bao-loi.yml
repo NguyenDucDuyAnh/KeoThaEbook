@@ -1,0 +1,55 @@
+name: 🐞 Báo lỗi / Bug report
+description: Tool chạy sai, báo lỗi hoặc tự tắt. / The tool fails, shows an error or closes.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cảm ơn bạn đã báo lỗi! Điền càng đủ, mình sửa càng nhanh.
+        Thanks for reporting! English is fine too.
+  - type: input
+    id: version
+    attributes:
+      label: Bản Kéo Thả Ebook / Tool version
+      description: Dòng đầu tiên trong cửa sổ, ví dụ "Kéo Thả Ebook v1.5"
+      placeholder: v1.5
+    validations:
+      required: true
+  - type: input
+    id: kindle
+    attributes:
+      label: Đời máy Kindle / Kindle model
+      placeholder: Kindle Paperwhite 5 (2021)
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows
+      options: [Windows 11, Windows 10, Khác / Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: Chuyện gì xảy ra? / What happened?
+      description: Bạn đã làm gì, tool báo gì. Dán ảnh chụp màn hình vào đây nếu có.
+      placeholder: 'Mình kéo file .epub vào, bấm Enter thì hiện dòng chữ đỏ "LỖI: ..."'
+    validations:
+      required: true
+  - type: input
+    id: format
+    attributes:
+      label: Định dạng file bị lỗi / File format
+      placeholder: epub, docx, pdf...
+  - type: textarea
+    id: log
+    attributes:
+      label: Nội dung file KeoThaEbook.log (nếu có) / Log file
+      description: File nằm cạnh KeoThaEbook.bat. Mở bằng Notepad, copy toàn bộ dán vào đây.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Đã thử / Checked
+      options:
+        - label: Đã giải nén file zip ra thư mục (không chạy trực tiếp trong zip)
+        - label: Sách không có DRM (không phải sách mua có khoá bản quyền)

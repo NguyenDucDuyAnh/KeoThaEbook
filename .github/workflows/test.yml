@@ -1,0 +1,33 @@
+# Tự động kiểm tra tool trên máy Windows ảo của GitHub mỗi khi có thay đổi.
+# Automatically tests the tool on a GitHub-hosted Windows machine on every change.
+name: Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint (PSScriptAnalyzer)
+        shell: powershell
+        run: |
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          $all = Invoke-ScriptAnalyzer -Path . -Recurse
+          $all | Format-Table -AutoSize RuleName, Severity, ScriptName, Line, Message | Out-String -Width 300 | Write-Host
+          $errors = @($all | Where-Object Severity -eq 'Error')
+          if ($errors.Count) { Write-Error "$($errors.Count) PSScriptAnalyzer error(s)"; exit 1 }
+
+      - name: Install Calibre
+        shell: powershell
+        run: choco install calibre -y --no-progress
+
+      - name: Run tests (Windows PowerShell 5.1)
+        shell: powershell
+        run: .\tests\Test-KeoThaEbook.ps1

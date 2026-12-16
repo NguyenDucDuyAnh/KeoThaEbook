@@ -1,0 +1,22 @@
+KÉO THẢ EBOOK - ĐIỀU KHOẢN SỬ DỤNG
+Bản quyền (c) 2026 Nguyễn Đức Duy Anh
+
+1. Miễn phí. Bạn được dùng tool này miễn phí cho mục đích cá nhân, và được chia sẻ nguyên vẹn
+   (cả file zip, gồm file này) cho người khác, trong nhóm, diễn đàn, mạng xã hội.
+
+2. Không bán lại. Không được bán, cho thuê, thu phí tải về, hoặc đóng gói tool này vào sản phẩm
+   hay dịch vụ có thu phí khi chưa được tác giả đồng ý bằng văn bản (tin nhắn cũng được).
+   Muốn hợp tác (ví dụ shop tặng kèm khi bán máy đọc sách), liên hệ tác giả.
+
+3. Chỉ dùng với sách bạn có quyền sử dụng. Tool KHÔNG gỡ DRM (khoá bản quyền của cửa hàng sách)
+   và không hỗ trợ sách có DRM. Người dùng tự chịu trách nhiệm về nội dung mình chuyển đổi.
+
+4. Không bảo hành. Tool được cung cấp "nguyên trạng". Tác giả không chịu trách nhiệm về mất mát
+   dữ liệu hay hư hỏng phát sinh khi sử dụng. Nên giữ bản gốc sách trên máy tính.
+
+5. Phần mềm bên thứ ba. Tool gọi Calibre (https://calibre-ebook.com, giấy phép GPL v3) do người
+   dùng tự cài; Calibre KHÔNG nằm trong gói này và thuộc quyền của các tác giả Calibre.
+
+6. Nhãn hiệu. Kéo Thả Ebook là công cụ độc lập, không liên kết, không được tài trợ hay xác nhận bởi
+   Amazon. Kindle là nhãn hiệu của Amazon.com, Inc. hoặc các công ty liên kết; tên này chỉ được
+   dùng để mô tả thiết bị mà tool hỗ trợ.
