@@ -1,0 +1,133 @@
+<template>
+  <style>
+    @font-face{font-family:'Be Vietnam Pro';font-weight:500;font-style:normal;src:url('assets/fonts/be-vietnam-pro-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2192,U+2190;}
+@font-face{font-family:'Be Vietnam Pro';font-weight:500;font-style:normal;src:url('assets/fonts/be-vietnam-pro-vietnamese-500-normal.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'Be Vietnam Pro';font-weight:800;font-style:normal;src:url('assets/fonts/be-vietnam-pro-latin-800-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2192,U+2190;}
+@font-face{font-family:'Be Vietnam Pro';font-weight:800;font-style:normal;src:url('assets/fonts/be-vietnam-pro-vietnamese-800-normal.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'Be Vietnam Pro';font-weight:900;font-style:normal;src:url('assets/fonts/be-vietnam-pro-latin-900-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2192,U+2190;}
+@font-face{font-family:'Be Vietnam Pro';font-weight:900;font-style:normal;src:url('assets/fonts/be-vietnam-pro-vietnamese-900-normal.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'JetBrains Mono';font-weight:500;font-style:normal;src:url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2192,U+2190;}
+@font-face{font-family:'JetBrains Mono';font-weight:500;font-style:normal;src:url('assets/fonts/jetbrains-mono-vietnamese-500-normal.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'JetBrains Mono';font-weight:700;font-style:normal;src:url('assets/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2192,U+2190;}
+@font-face{font-family:'JetBrains Mono';font-weight:700;font-style:normal;src:url('assets/fonts/jetbrains-mono-vietnamese-700-normal.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Be Vietnam Pro", sans-serif;
+      color: #f6f1e7;
+    }
+    #old-t {
+      position: absolute;
+      left: 130px;
+      top: 300px;
+      width: 740px;
+      font-size: 72px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
+    #old-mail {
+      position: absolute;
+      left: 230px;
+      top: 520px;
+      width: 440px;
+      height: 290px;
+    }
+    .env {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 440px;
+      height: 290px;
+      border-radius: 20px;
+      background: #f6f1e7;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+    }
+    .env::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: -150px;
+      width: 440px;
+      height: 300px;
+      background: linear-gradient(to bottom right, transparent 49.5%, #d9d2c3 50%) left / 50% 100% no-repeat,
+        linear-gradient(to bottom left, transparent 49.5%, #d9d2c3 50%) right / 50% 100% no-repeat;
+    }
+    #old-count {
+      position: absolute;
+      left: 130px;
+      top: 860px;
+      width: 650px;
+      height: 130px;
+      font-size: 110px;
+      font-weight: 900;
+      line-height: 130px;
+      letter-spacing: -0.04em;
+    }
+    .cnt {
+      position: absolute;
+      left: 0;
+      top: 0;
+      white-space: nowrap;
+    }
+    .cnt .of {
+      color: #6c7078;
+    }
+    #old-note {
+      position: absolute;
+      left: 130px;
+      top: 1010px;
+      width: 650px;
+      font-size: 40px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: #c9ccd2;
+    }
+    #old-x {
+      position: absolute;
+      left: 130px;
+      top: 1120px;
+      width: 650px;
+      font-size: 60px;
+      font-weight: 900;
+      color: #ff5a5a;
+    }
+  </style>
+  <div id="root" data-composition-id="old" data-width="1080" data-height="1920">
+    <div id="old-t" class="clip" data-start="0" data-duration="3.8" data-track-index="0">Gửi email từng cuốn?</div>
+    <div id="old-mail" class="clip" data-start="0" data-duration="3.8" data-track-index="1">
+      <div id="env3" class="env"></div>
+      <div id="env2" class="env"></div>
+      <div id="env1" class="env"></div>
+    </div>
+    <div id="old-count" class="clip" data-start="0" data-duration="3.8" data-track-index="2">
+      <span id="cnt1" class="cnt">1 <span class="of">/ 50</span></span>
+      <span id="cnt2" class="cnt">2 <span class="of">/ 50</span></span>
+      <span id="cnt3" class="cnt">3 <span class="of">/ 50</span></span>
+    </div>
+    <div id="old-note" class="clip" data-start="0" data-duration="3.8" data-track-index="3">
+      Gửi, chờ, gửi tiếp... còn 47 lần nữa.
+    </div>
+    <div id="old-x" class="clip" data-start="0" data-duration="3.8" data-track-index="4">Thôi khỏi.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#old-t", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0.05);
+    tl.fromTo("#old-mail", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.1);
+    tl.fromTo("#cnt2, #cnt3", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+    tl.fromTo("#cnt1", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 0.3);
+    // Envelopes fly off one by one, the counter ticks slowly
+    tl.to("#env1", { x: 700, y: -260, rotation: 18, opacity: 0, duration: 0.5, ease: "power3.in" }, 0.9);
+    tl.to("#cnt1", { opacity: 0, duration: 0.08 }, 1.4);
+    tl.to("#cnt2", { opacity: 1, duration: 0.08 }, 1.4);
+    tl.to("#env2", { x: 700, y: -260, rotation: 18, opacity: 0, duration: 0.5, ease: "power3.in" }, 1.6);
+    tl.to("#cnt2", { opacity: 0, duration: 0.08 }, 2.1);
+    tl.to("#cnt3", { opacity: 1, duration: 0.08 }, 2.1);
+    tl.fromTo("#old-note", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 1.2);
+    tl.fromTo("#old-x", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power4.out" }, 2.5);
+    tl.to("#old-t, #old-mail, #old-count, #old-note, #old-x", { x: -700, opacity: 0, filter: "blur(14px)", duration: 0.28, ease: "power3.in" }, 3.5);
+    window.__timelines["old"] = tl;
+  </script>
+</template>
