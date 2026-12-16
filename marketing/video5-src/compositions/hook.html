@@ -1,0 +1,140 @@
+<template>
+  <style>
+    @font-face{font-family:'Be Vietnam Pro';font-weight:500;font-style:normal;src:url('assets/fonts/be-vietnam-pro-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2192,U+2190;}
+@font-face{font-family:'Be Vietnam Pro';font-weight:500;font-style:normal;src:url('assets/fonts/be-vietnam-pro-vietnamese-500-normal.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'Be Vietnam Pro';font-weight:800;font-style:normal;src:url('assets/fonts/be-vietnam-pro-latin-800-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2192,U+2190;}
+@font-face{font-family:'Be Vietnam Pro';font-weight:800;font-style:normal;src:url('assets/fonts/be-vietnam-pro-vietnamese-800-normal.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'Be Vietnam Pro';font-weight:900;font-style:normal;src:url('assets/fonts/be-vietnam-pro-latin-900-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2192,U+2190;}
+@font-face{font-family:'Be Vietnam Pro';font-weight:900;font-style:normal;src:url('assets/fonts/be-vietnam-pro-vietnamese-900-normal.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'JetBrains Mono';font-weight:500;font-style:normal;src:url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2192,U+2190;}
+@font-face{font-family:'JetBrains Mono';font-weight:500;font-style:normal;src:url('assets/fonts/jetbrains-mono-vietnamese-500-normal.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'JetBrains Mono';font-weight:700;font-style:normal;src:url('assets/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2192,U+2190;}
+@font-face{font-family:'JetBrains Mono';font-weight:700;font-style:normal;src:url('assets/fonts/jetbrains-mono-vietnamese-700-normal.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Be Vietnam Pro", sans-serif;
+      color: #f6f1e7;
+    }
+    #hook-head {
+      position: absolute;
+      left: 130px;
+      top: 300px;
+      width: 740px;
+    }
+    .hook-big {
+      display: block;
+      font-size: 96px;
+      font-weight: 900;
+      line-height: 1.04;
+      white-space: nowrap;
+      letter-spacing: -0.035em;
+    }
+    .hook-accent {
+      color: #ffb020;
+    }
+    #hook-sub {
+      position: absolute;
+      left: 130px;
+      top: 540px;
+      width: 740px;
+      font-size: 50px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+    #hook-sub .neg {
+      color: #ff5a5a;
+    }
+    #hook-panel {
+      position: absolute;
+      left: 110px;
+      top: 680px;
+      width: 690px;
+      height: 540px;
+      border-radius: 18px;
+      background: #f3f1ec;
+      color: #24262b;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+    }
+    #hook-bar {
+      height: 70px;
+      padding-left: 30px;
+      background: #dcd8cf;
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 70px;
+    }
+    .hook-row {
+      position: absolute;
+      left: 24px;
+      width: 640px;
+      height: 80px;
+      border-bottom: 2px solid #e1ddd4;
+    }
+    .hook-row .ic {
+      position: absolute;
+      left: 6px;
+      top: 18px;
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      background: #ffb020;
+    }
+    .hook-row .nm {
+      position: absolute;
+      left: 72px;
+      top: 0;
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 80px;
+      white-space: nowrap;
+    }
+    .hook-row .x {
+      position: absolute;
+      right: 20px;
+      top: 15px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #ff5a5a;
+      color: #fff;
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 50px;
+      text-align: center;
+    }
+    #hook-r1 { top: 86px; }
+    #hook-r2 { top: 172px; }
+    #hook-r3 { top: 258px; }
+    #hook-r4 { top: 344px; }
+    #hook-r5 { top: 430px; }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-head" class="clip" data-start="0" data-duration="3.8" data-track-index="0">
+      <span class="hook-big">Lỡ chép <span class="hook-accent">EPUB</span></span>
+      <span class="hook-big">vào Kindle rồi?</span>
+    </div>
+    <div id="hook-sub" class="clip" data-start="0" data-duration="3.8" data-track-index="1">
+      Kindle <span class="neg">không hiện</span> cuốn nào.
+    </div>
+    <div id="hook-panel" class="clip" data-start="0" data-duration="3.8" data-track-index="2">
+      <div id="hook-bar">Kindle (E:) › documents</div>
+      <div id="hook-r1" class="hook-row"><span class="ic"></span><span class="nm">Truyện Kiều.epub</span><span class="x">✕</span></div>
+      <div id="hook-r2" class="hook-row"><span class="ic"></span><span class="nm">Lục Vân Tiên.epub</span><span class="x">✕</span></div>
+      <div id="hook-r3" class="hook-row"><span class="ic"></span><span class="nm">Số Đỏ.epub</span><span class="x">✕</span></div>
+      <div id="hook-r4" class="hook-row"><span class="ic"></span><span class="nm">Tắt Đèn.docx</span><span class="x">✕</span></div>
+      <div id="hook-r5" class="hook-row"><span class="ic"></span><span class="nm">Chí Phèo.epub</span><span class="x">✕</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Frame 0 is the thumbnail: question and the files already on screen.
+    tl.fromTo(".hook-row .x", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, stagger: 0.12, ease: "back.out(2)" }, 0.6);
+    tl.fromTo("#hook-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 1.35);
+    tl.to("#hook-head, #hook-sub, #hook-panel", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 3.55);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>
