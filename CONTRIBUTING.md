@@ -2,6 +2,8 @@
 
 Cảm ơn bạn muốn giúp Kéo Thả Ebook! 🙏 *(English below)*
 
+Khi gửi bản sửa (Pull Request), bạn đồng ý để phần sửa đó được dùng theo [`LICENSE.txt`](LICENSE.txt).
+
 ## Báo lỗi
 Mở **Issue** mới, chọn mẫu "Báo lỗi" và điền đủ thông tin: đời Kindle, bản Windows, định dạng file, nội dung `KeoThaEbook.log`.
 
@@ -22,6 +24,8 @@ Tạo tag dạng `v1.6` (Releases → Draft a new release → Choose a tag → g
 ---
 
 ## English
+By sending a pull request you agree your contribution is used under [`LICENSE.txt`](LICENSE.txt).
+
 - **Bugs:** open an issue using the bug template; attach `KeoThaEbook.log`.
 - **Code:** must run on Windows PowerShell 5.1; keep `KeoThaEbook.ps1` as UTF-8 **with BOM** and CRLF. User-facing text is Vietnamese.
 - **Test:** `powershell -ExecutionPolicy Bypass -File tests\Test-KeoThaEbook.ps1` (needs Calibre; uses a fake Kindle folder in %TEMP%).
