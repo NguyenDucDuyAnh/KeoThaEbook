@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s7-box { position: absolute; left: 0; top: 580px; width: 1080px; height: 720px; overflow: hidden; }
+    #s7-img { position: absolute; left: -100px; top: 0; width: 1280px; height: 720px; transform-origin: 62% 30%; }
+    #s7-dark { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(30,6,4,0.55), rgba(30,6,4,0.9)); }
+    #s7-title {
+      position: absolute; left: 120px; top: 360px; width: 840px;
+      font-family: "Playfair Display", serif; font-weight: 900; font-size: 150px; line-height: 1;
+      color: #f0c36a; letter-spacing: 0.04em;
+    }
+    #s7-by { position: absolute; left: 124px; top: 530px; font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 34px; color: #f6ecd9; letter-spacing: 0.08em; }
+    #s7-line {
+      position: absolute; left: 120px; top: 650px; width: 660px;
+      font-family: "Playfair Display", serif; font-style: italic; font-size: 40px; line-height: 1.35; color: #f6ecd9;
+    }
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1080" data-height="1920">
+    <div id="s7-box" data-layout-allow-overflow>
+      <img id="s7-img" src="assets/anh8.jpg" alt="" />
+      <div id="s7-dark"></div>
+    </div>
+    <div id="s7-title" class="clip" data-start="0.2" data-duration="3.8">VỢ NHẶT</div>
+    <div id="s7-by" class="clip" data-start="0.6" data-duration="3.4">KIM LÂN · 1962</div>
+    <div id="s7-line" class="clip" data-start="1.1" data-duration="2.9">Giữa nạn đói, con người vẫn khao khát sống và yêu thương.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s7-img", { scale: 1.16, y: -10 }, { scale: 1.2, y: -16, duration: 4, ease: "none" }, 0);
+    tl.fromTo("#s7-dark", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 0);
+    tl.fromTo("#s7-title", { opacity: 0, y: 30, scale: 1.06 }, { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: "power3.out" }, 0.2);
+    tl.fromTo("#s7-by", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.6);
+    tl.fromTo("#s7-line", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 1.1);
+    window.__timelines["s7"] = tl;
+  </script>
+</template>
