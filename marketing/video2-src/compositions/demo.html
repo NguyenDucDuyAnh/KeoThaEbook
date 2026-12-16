@@ -1,0 +1,505 @@
+<template>
+  <style>
+    @font-face{font-family:'Be Vietnam Pro';font-weight:500;font-style:normal;src:url('assets/fonts/be-vietnam-pro-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2192,U+2190;}
+@font-face{font-family:'Be Vietnam Pro';font-weight:500;font-style:normal;src:url('assets/fonts/be-vietnam-pro-vietnamese-500-normal.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'Be Vietnam Pro';font-weight:800;font-style:normal;src:url('assets/fonts/be-vietnam-pro-latin-800-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2192,U+2190;}
+@font-face{font-family:'Be Vietnam Pro';font-weight:800;font-style:normal;src:url('assets/fonts/be-vietnam-pro-vietnamese-800-normal.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'Be Vietnam Pro';font-weight:900;font-style:normal;src:url('assets/fonts/be-vietnam-pro-latin-900-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2192,U+2190;}
+@font-face{font-family:'Be Vietnam Pro';font-weight:900;font-style:normal;src:url('assets/fonts/be-vietnam-pro-vietnamese-900-normal.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'JetBrains Mono';font-weight:500;font-style:normal;src:url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2192,U+2190;}
+@font-face{font-family:'JetBrains Mono';font-weight:500;font-style:normal;src:url('assets/fonts/jetbrains-mono-vietnamese-500-normal.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+@font-face{font-family:'JetBrains Mono';font-weight:700;font-style:normal;src:url('assets/fonts/jetbrains-mono-latin-700-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD,U+2192,U+2190;}
+@font-face{font-family:'JetBrains Mono';font-weight:700;font-style:normal;src:url('assets/fonts/jetbrains-mono-vietnamese-700-normal.woff2') format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}
+
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Be Vietnam Pro", sans-serif;
+      color: #f6f1e7;
+    }
+    #d-title {
+      position: absolute;
+      left: 130px;
+      top: 290px;
+      width: 760px;
+      font-size: 70px;
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+    #d-key {
+      display: inline-block;
+      padding: 0 22px;
+      border-radius: 16px;
+      background: #f6f1e7;
+      color: #121418;
+      box-shadow: 0 9px 0 #9aa0aa;
+      font-size: 56px;
+      line-height: 84px;
+      vertical-align: 4px;
+    }
+    #d-win {
+      position: absolute;
+      left: 100px;
+      top: 500px;
+      width: 700px;
+      height: 740px;
+      border-radius: 16px;
+      background: #0c0c0c;
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.6), inset 0 0 0 2px #2c2f36;
+      overflow: hidden;
+    }
+    #d-bar {
+      position: relative;
+      z-index: 2;
+      height: 58px;
+      background: #1f2127;
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 58px;
+      padding-left: 36px;
+      color: #c9ccd2;
+    }
+    #d-view {
+      position: absolute;
+      left: 36px;
+      top: 76px;
+      width: 644px;
+      height: 612px;
+      overflow: hidden;
+    }
+    #d-body {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 644px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 38px;
+      color: #d6d6d6;
+    }
+    .ln { display: block; white-space: pre-wrap; }
+    .c-cyan { color: #5fd7ff; }
+    .c-gray { color: #6c7078; }
+    .c-yel { color: #f4d35e; }
+    .c-ok { color: #3ddc84; font-weight: 700; }
+    #d-hint { letter-spacing: -0.04em; }
+    #d-path { display: inline-block; color: #f6f1e7; white-space: nowrap; }
+    #d-ff {
+      position: absolute;
+      right: 24px;
+      top: 9px;
+      z-index: 3;
+      padding: 0 16px;
+      border-radius: 10px;
+      background: #ffb020;
+      color: #121418;
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 40px;
+    }
+    #d-drag {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 200px;
+      height: 200px;
+    }
+    #d-folder {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 170px;
+      height: 130px;
+    }
+    #d-folder .tab {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 70px;
+      height: 30px;
+      border-radius: 10px 10px 0 0;
+      background: #c98a12;
+    }
+    #d-folder .front {
+      position: absolute;
+      left: 0;
+      top: 18px;
+      width: 170px;
+      height: 112px;
+      border-radius: 12px;
+      background: #ffb020;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.5);
+      color: #121418;
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 112px;
+      text-align: center;
+    }
+    #d-cursor {
+      position: absolute;
+      left: 120px;
+      top: 90px;
+      width: 56px;
+      height: 70px;
+    }
+  </style>
+  <div id="root" data-composition-id="demo" data-width="1080" data-height="1920">
+    <div id="d-title" class="clip" data-start="0" data-duration="12.4" data-track-index="0">
+      Kéo cả thư mục,<br /><span id="d-key">Enter</span> là xong.
+    </div>
+    <div id="d-win" class="clip" data-start="0" data-duration="12.4" data-track-index="1">
+      <div id="d-bar">Kéo Thả Ebook</div>
+      <div id="d-ff">TUA NHANH ▸▸</div>
+      <div id="d-view">
+        <div id="d-body">
+          <span class="ln c-cyan">Kéo Thả Ebook v1.5</span>
+          <span class="ln">Calibre: C:\Program Files\Calibre2</span>
+          <span class="ln">Kindle:  E:\</span>
+          <span class="ln c-gray">--------------------------------</span>
+          <span class="ln c-yel">Muốn chép sách: KÉO THẢ file hoặc thư mục vào cửa sổ này, rồi bấm Enter.</span>
+          <span class="ln">Hoặc bấm Enter luôn để thoát:</span>
+          <span class="ln"><span id="d-path">D:\Sach</span></span>
+          <span id="d-blank" class="ln">&nbsp;</span>
+          <span id="d-found" class="ln c-cyan">Tìm thấy 50 file, cần chuyển 50.</span>
+          <span id="d-hint" class="ln c-gray">(Muốn dừng giữa chừng: bấm Q, Esc hoặc Ctrl+C)</span>
+          <span id="d-n1" class="ln">[1/50] Bình Ngô Đại Cáo.epub</span>
+          <span id="d-k1" class="ln c-ok">  OK</span>
+          <span id="d-n2" class="ln">[2/50] Cha Con Nghĩa Nặng.epub</span>
+          <span id="d-k2" class="ln c-ok">  OK</span>
+          <span id="d-n3" class="ln">[3/50] Chí Phèo.epub</span>
+          <span id="d-k3" class="ln c-ok">  OK</span>
+          <span id="d-n4" class="ln">[4/50] Chinh Phụ Ngâm.docx</span>
+          <span id="d-k4" class="ln c-ok">  OK</span>
+          <span id="d-n5" class="ln">[5/50] Cô Hàng Xén.epub</span>
+          <span id="d-k5" class="ln c-ok">  OK</span>
+          <span id="d-n6" class="ln">[6/50] Cơm Thầy Cơm Cô.epub</span>
+          <span id="d-k6" class="ln c-ok">  OK</span>
+          <span id="d-n7" class="ln">[7/50] Cung Oán Ngâm Khúc.epub</span>
+          <span id="d-k7" class="ln c-ok">  OK</span>
+          <span id="d-n8" class="ln">[8/50] Dì Hảo.fb2</span>
+          <span id="d-k8" class="ln c-ok">  OK</span>
+          <span id="d-n9" class="ln">[9/50] Dưới Bóng Hoàng Lan.epub</span>
+          <span id="d-k9" class="ln c-ok">  OK</span>
+          <span id="d-n10" class="ln">[10/50] Dứt Tình.epub</span>
+          <span id="d-k10" class="ln c-ok">  OK</span>
+          <span id="d-n11" class="ln">[11/50] Điếu Văn.epub</span>
+          <span id="d-k11" class="ln c-ok">  OK</span>
+          <span id="d-n12" class="ln">[12/50] Đôi Mắt.docx</span>
+          <span id="d-k12" class="ln c-ok">  OK</span>
+          <span id="d-n13" class="ln">[13/50] Đời Thừa.epub</span>
+          <span id="d-k13" class="ln c-ok">  OK</span>
+          <span id="d-n14" class="ln">[14/50] Giấc Mộng Con.epub</span>
+          <span id="d-k14" class="ln c-ok">  OK</span>
+          <span id="d-n15" class="ln">[15/50] Giăng Sáng.epub</span>
+          <span id="d-k15" class="ln c-ok">  OK</span>
+          <span id="d-n16" class="ln">[16/50] Gió Đầu Mùa.epub</span>
+          <span id="d-k16" class="ln c-ok">  OK</span>
+          <span id="d-n17" class="ln">[17/50] Giông Tố.epub</span>
+          <span id="d-k17" class="ln c-ok">  OK</span>
+          <span id="d-n18" class="ln">[18/50] Hà Nội Băm Sáu Phố Phường.epub</span>
+          <span id="d-k18" class="ln c-ok">  OK</span>
+          <span id="d-n19" class="ln">[19/50] Hai Đứa Trẻ.epub</span>
+          <span id="d-k19" class="ln c-ok">  OK</span>
+          <span id="d-n20" class="ln">[20/50] Hịch Tướng Sĩ.docx</span>
+          <span id="d-k20" class="ln c-ok">  OK</span>
+          <span id="d-n21" class="ln">[21/50] Hoa Tiên.epub</span>
+          <span id="d-k21" class="ln c-ok">  OK</span>
+          <span id="d-n22" class="ln">[22/50] Hoàng Lê Nhất Thống Chí.epub</span>
+          <span id="d-k22" class="ln c-ok">  OK</span>
+          <span id="d-n23" class="ln">[23/50] Kỹ Nghệ Lấy Tây.epub</span>
+          <span id="d-k23" class="ln c-ok">  OK</span>
+          <span id="d-n24" class="ln">[24/50] Lang Rận.fb2</span>
+          <span id="d-k24" class="ln c-ok">  OK</span>
+          <span id="d-n25" class="ln">[25/50] Lão Hạc.epub</span>
+          <span id="d-k25" class="ln c-ok">  OK</span>
+          <span id="d-n26" class="ln">[26/50] Lều Chõng.epub</span>
+          <span id="d-k26" class="ln c-ok">  OK</span>
+          <span id="d-n27" class="ln">[27/50] Lục Vân Tiên.epub</span>
+          <span id="d-k27" class="ln c-ok">  OK</span>
+          <span id="d-n28" class="ln">[28/50] Một Bữa No.docx</span>
+          <span id="d-k28" class="ln c-ok">  OK</span>
+          <span id="d-n29" class="ln">[29/50] Mua Nhà.epub</span>
+          <span id="d-k29" class="ln c-ok">  OK</span>
+          <span id="d-n30" class="ln">[30/50] Nắng Trong Vườn.epub</span>
+          <span id="d-k30" class="ln c-ok">  OK</span>
+          <span id="d-n31" class="ln">[31/50] Ngày Mới.epub</span>
+          <span id="d-k31" class="ln c-ok">  OK</span>
+          <span id="d-n32" class="ln">[32/50] Ngọn Cỏ Gió Đùa.epub</span>
+          <span id="d-k32" class="ln c-ok">  OK</span>
+          <span id="d-n33" class="ln">[33/50] Nhị Độ Mai.epub</span>
+          <span id="d-k33" class="ln c-ok">  OK</span>
+          <span id="d-n34" class="ln">[34/50] Nhỏ Nhen.epub</span>
+          <span id="d-k34" class="ln c-ok">  OK</span>
+          <span id="d-n35" class="ln">[35/50] Nửa Đêm.epub</span>
+          <span id="d-k35" class="ln c-ok">  OK</span>
+          <span id="d-n36" class="ln">[36/50] Phạm Công Cúc Hoa.docx</span>
+          <span id="d-k36" class="ln c-ok">  OK</span>
+          <span id="d-n37" class="ln">[37/50] Quên Điều Độ.epub</span>
+          <span id="d-k37" class="ln c-ok">  OK</span>
+          <span id="d-n38" class="ln">[38/50] Số Đỏ.epub</span>
+          <span id="d-k38" class="ln c-ok">  OK</span>
+          <span id="d-n39" class="ln">[39/50] Sợi Tóc.epub</span>
+          <span id="d-k39" class="ln c-ok">  OK</span>
+          <span id="d-n40" class="ln">[40/50] Sống Mòn.epub</span>
+          <span id="d-k40" class="ln c-ok">  OK</span>
+          <span id="d-n41" class="ln">[41/50] Tắt Đèn.fb2</span>
+          <span id="d-k41" class="ln c-ok">  OK</span>
+          <span id="d-n42" class="ln">[42/50] Thạch Sanh.epub</span>
+          <span id="d-k42" class="ln c-ok">  OK</span>
+          <span id="d-n43" class="ln">[43/50] Theo Giòng.epub</span>
+          <span id="d-k43" class="ln c-ok">  OK</span>
+          <span id="d-n44" class="ln">[44/50] Tống Trân Cúc Hoa.epub</span>
+          <span id="d-k44" class="ln c-ok">  OK</span>
+          <span id="d-n45" class="ln">[45/50] Trúng Số Độc Đắc.docx</span>
+          <span id="d-k45" class="ln c-ok">  OK</span>
+          <span id="d-n46" class="ln">[46/50] Truyện Kiều.epub</span>
+          <span id="d-k46" class="ln c-ok">  OK</span>
+          <span id="d-n47" class="ln">[47/50] Truyền Kỳ Mạn Lục.epub</span>
+          <span id="d-k47" class="ln c-ok">  OK</span>
+          <span id="d-n48" class="ln">[48/50] Truyện Người Hàng Xóm.epub</span>
+          <span id="d-k48" class="ln c-ok">  OK</span>
+          <span id="d-n49" class="ln">[49/50] Việc Làng.epub</span>
+          <span id="d-k49" class="ln c-ok">  OK</span>
+          <span id="d-n50" class="ln">[50/50] Vỡ Đê.epub</span>
+          <span id="d-k50" class="ln c-ok">  OK</span>
+        </div>
+      </div>
+    </div>
+    <div id="d-drag" class="clip" data-start="0" data-duration="12.4" data-track-index="2">
+      <div id="d-drag-in">
+        <div id="d-folder"><div class="tab"></div><div class="front">Sách</div></div>
+        <svg id="d-cursor" viewBox="0 0 28 35">
+          <path d="M2 2 L2 28 L9 21 L14 32 L19 30 L14 19 L24 19 Z" fill="#ffffff" stroke="#111" stroke-width="2" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#d-title", { opacity: 0, x: 120, filter: "blur(12px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 0);
+    tl.fromTo("#d-win", { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, 0.1);
+    tl.fromTo("#d-path", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 100% 0 0)", duration: 0.01 }, 0);
+    tl.fromTo("#d-ff", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0);
+    tl.fromTo("#d-body", { y: 0 }, { y: 0, duration: 0.01 }, 0);
+    // Drag the folder in
+    tl.fromTo("#d-drag-in", { x: -240, y: 1500, rotation: -10, opacity: 1 }, { x: 360, y: 820, rotation: 0, duration: 1.2, ease: "power2.inOut" }, 0.7);
+    tl.to("#d-folder", { scale: 0.5, opacity: 0, duration: 0.2, ease: "power3.in" }, 1.95);
+    tl.to("#d-cursor", { opacity: 0, duration: 0.2, ease: "power2.in" }, 2.3);
+    tl.to("#d-path", { clipPath: "inset(0 0% 0 0)", duration: 0.3, ease: "steps(7)" }, 2.05);
+    // Enter
+    tl.to("#d-key", { y: 7, boxShadow: "0 2px 0 #9aa0aa", backgroundColor: "#ffb020", duration: 0.08, ease: "power2.in" }, 2.7);
+    tl.to("#d-key", { y: 0, boxShadow: "0 9px 0 #9aa0aa", duration: 0.16, ease: "power2.out" }, 2.82);
+    tl.to("#d-key", { backgroundColor: "#f6f1e7", duration: 0.3 }, 3.1);
+    // Fast-forward chip
+    tl.to("#d-ff", { opacity: 1, duration: 0.12 }, 6.5);
+    tl.to("#d-ff", { opacity: 0, duration: 0.2 }, 10.8);
+    // Output lines (generated)
+    tl.set('#d-blank, #d-found, #d-hint, #d-n1, #d-k1, #d-n2, #d-k2, #d-n3, #d-k3, #d-n4, #d-k4, #d-n5, #d-k5, #d-n6, #d-k6, #d-n7, #d-k7, #d-n8, #d-k8, #d-n9, #d-k9, #d-n10, #d-k10, #d-n11, #d-k11, #d-n12, #d-k12, #d-n13, #d-k13, #d-n14, #d-k14, #d-n15, #d-k15, #d-n16, #d-k16, #d-n17, #d-k17, #d-n18, #d-k18, #d-n19, #d-k19, #d-n20, #d-k20, #d-n21, #d-k21, #d-n22, #d-k22, #d-n23, #d-k23, #d-n24, #d-k24, #d-n25, #d-k25, #d-n26, #d-k26, #d-n27, #d-k27, #d-n28, #d-k28, #d-n29, #d-k29, #d-n30, #d-k30, #d-n31, #d-k31, #d-n32, #d-k32, #d-n33, #d-k33, #d-n34, #d-k34, #d-n35, #d-k35, #d-n36, #d-k36, #d-n37, #d-k37, #d-n38, #d-k38, #d-n39, #d-k39, #d-n40, #d-k40, #d-n41, #d-k41, #d-n42, #d-k42, #d-n43, #d-k43, #d-n44, #d-k44, #d-n45, #d-k45, #d-n46, #d-k46, #d-n47, #d-k47, #d-n48, #d-k48, #d-n49, #d-k49, #d-n50, #d-k50', { opacity: 0 }, 0);
+    tl.set("#d-blank", { opacity: 1 }, 3.0);
+    tl.set("#d-found", { opacity: 1 }, 3.0);
+    tl.set("#d-hint", { opacity: 1 }, 3.3);
+    tl.set("#d-n1", { opacity: 1 }, 3.6);
+    tl.set("#d-k1", { opacity: 1 }, 4.3);
+    tl.set("#d-n2", { opacity: 1 }, 4.7);
+    tl.set("#d-k2", { opacity: 1 }, 5.4);
+    tl.set("#d-n3", { opacity: 1 }, 5.8);
+    tl.to("#d-body", { y: -38, duration: 0.15, ease: "power2.out" }, 5.8);
+    tl.set("#d-k3", { opacity: 1 }, 6.5);
+    tl.to("#d-body", { y: -76, duration: 0.15, ease: "power2.out" }, 6.5);
+    tl.set("#d-n4", { opacity: 1 }, 6.7);
+    tl.set("#d-body", { y: -114 }, 6.7);
+    tl.set("#d-k4", { opacity: 1 }, 6.74);
+    tl.set("#d-body", { y: -152 }, 6.74);
+    tl.set("#d-n5", { opacity: 1 }, 6.785);
+    tl.set("#d-body", { y: -190 }, 6.785);
+    tl.set("#d-k5", { opacity: 1 }, 6.825);
+    tl.set("#d-body", { y: -228 }, 6.825);
+    tl.set("#d-n6", { opacity: 1 }, 6.87);
+    tl.set("#d-body", { y: -266 }, 6.87);
+    tl.set("#d-k6", { opacity: 1 }, 6.91);
+    tl.set("#d-body", { y: -304 }, 6.91);
+    tl.set("#d-n7", { opacity: 1 }, 6.954);
+    tl.set("#d-body", { y: -342 }, 6.954);
+    tl.set("#d-k7", { opacity: 1 }, 6.994);
+    tl.set("#d-body", { y: -380 }, 6.994);
+    tl.set("#d-n8", { opacity: 1 }, 7.039);
+    tl.set("#d-body", { y: -418 }, 7.039);
+    tl.set("#d-k8", { opacity: 1 }, 7.079);
+    tl.set("#d-body", { y: -456 }, 7.079);
+    tl.set("#d-n9", { opacity: 1 }, 7.124);
+    tl.set("#d-body", { y: -494 }, 7.124);
+    tl.set("#d-k9", { opacity: 1 }, 7.164);
+    tl.set("#d-body", { y: -532 }, 7.164);
+    tl.set("#d-n10", { opacity: 1 }, 7.209);
+    tl.set("#d-body", { y: -570 }, 7.209);
+    tl.set("#d-k10", { opacity: 1 }, 7.249);
+    tl.set("#d-body", { y: -608 }, 7.249);
+    tl.set("#d-n11", { opacity: 1 }, 7.293);
+    tl.set("#d-body", { y: -646 }, 7.293);
+    tl.set("#d-k11", { opacity: 1 }, 7.333);
+    tl.set("#d-body", { y: -684 }, 7.333);
+    tl.set("#d-n12", { opacity: 1 }, 7.378);
+    tl.set("#d-body", { y: -722 }, 7.378);
+    tl.set("#d-k12", { opacity: 1 }, 7.418);
+    tl.set("#d-body", { y: -760 }, 7.418);
+    tl.set("#d-n13", { opacity: 1 }, 7.463);
+    tl.set("#d-body", { y: -798 }, 7.463);
+    tl.set("#d-k13", { opacity: 1 }, 7.503);
+    tl.set("#d-body", { y: -836 }, 7.503);
+    tl.set("#d-n14", { opacity: 1 }, 7.548);
+    tl.set("#d-body", { y: -874 }, 7.548);
+    tl.set("#d-k14", { opacity: 1 }, 7.588);
+    tl.set("#d-body", { y: -912 }, 7.588);
+    tl.set("#d-n15", { opacity: 1 }, 7.633);
+    tl.set("#d-body", { y: -950 }, 7.633);
+    tl.set("#d-k15", { opacity: 1 }, 7.673);
+    tl.set("#d-body", { y: -988 }, 7.673);
+    tl.set("#d-n16", { opacity: 1 }, 7.717);
+    tl.set("#d-body", { y: -1026 }, 7.717);
+    tl.set("#d-k16", { opacity: 1 }, 7.757);
+    tl.set("#d-body", { y: -1064 }, 7.757);
+    tl.set("#d-n17", { opacity: 1 }, 7.802);
+    tl.set("#d-body", { y: -1102 }, 7.802);
+    tl.set("#d-k17", { opacity: 1 }, 7.842);
+    tl.set("#d-body", { y: -1140 }, 7.842);
+    tl.set("#d-n18", { opacity: 1 }, 7.887);
+    tl.set("#d-body", { y: -1216 }, 7.887);
+    tl.set("#d-k18", { opacity: 1 }, 7.927);
+    tl.set("#d-body", { y: -1254 }, 7.927);
+    tl.set("#d-n19", { opacity: 1 }, 7.972);
+    tl.set("#d-body", { y: -1292 }, 7.972);
+    tl.set("#d-k19", { opacity: 1 }, 8.012);
+    tl.set("#d-body", { y: -1330 }, 8.012);
+    tl.set("#d-n20", { opacity: 1 }, 8.057);
+    tl.set("#d-body", { y: -1368 }, 8.057);
+    tl.set("#d-k20", { opacity: 1 }, 8.097);
+    tl.set("#d-body", { y: -1406 }, 8.097);
+    tl.set("#d-n21", { opacity: 1 }, 8.141);
+    tl.set("#d-body", { y: -1444 }, 8.141);
+    tl.set("#d-k21", { opacity: 1 }, 8.181);
+    tl.set("#d-body", { y: -1482 }, 8.181);
+    tl.set("#d-n22", { opacity: 1 }, 8.226);
+    tl.set("#d-body", { y: -1520 }, 8.226);
+    tl.set("#d-k22", { opacity: 1 }, 8.266);
+    tl.set("#d-body", { y: -1558 }, 8.266);
+    tl.set("#d-n23", { opacity: 1 }, 8.311);
+    tl.set("#d-body", { y: -1596 }, 8.311);
+    tl.set("#d-k23", { opacity: 1 }, 8.351);
+    tl.set("#d-body", { y: -1634 }, 8.351);
+    tl.set("#d-n24", { opacity: 1 }, 8.396);
+    tl.set("#d-body", { y: -1672 }, 8.396);
+    tl.set("#d-k24", { opacity: 1 }, 8.436);
+    tl.set("#d-body", { y: -1710 }, 8.436);
+    tl.set("#d-n25", { opacity: 1 }, 8.48);
+    tl.set("#d-body", { y: -1748 }, 8.48);
+    tl.set("#d-k25", { opacity: 1 }, 8.52);
+    tl.set("#d-body", { y: -1786 }, 8.52);
+    tl.set("#d-n26", { opacity: 1 }, 8.565);
+    tl.set("#d-body", { y: -1824 }, 8.565);
+    tl.set("#d-k26", { opacity: 1 }, 8.605);
+    tl.set("#d-body", { y: -1862 }, 8.605);
+    tl.set("#d-n27", { opacity: 1 }, 8.65);
+    tl.set("#d-body", { y: -1900 }, 8.65);
+    tl.set("#d-k27", { opacity: 1 }, 8.69);
+    tl.set("#d-body", { y: -1938 }, 8.69);
+    tl.set("#d-n28", { opacity: 1 }, 8.735);
+    tl.set("#d-body", { y: -1976 }, 8.735);
+    tl.set("#d-k28", { opacity: 1 }, 8.775);
+    tl.set("#d-body", { y: -2014 }, 8.775);
+    tl.set("#d-n29", { opacity: 1 }, 8.82);
+    tl.set("#d-body", { y: -2052 }, 8.82);
+    tl.set("#d-k29", { opacity: 1 }, 8.86);
+    tl.set("#d-body", { y: -2090 }, 8.86);
+    tl.set("#d-n30", { opacity: 1 }, 8.904);
+    tl.set("#d-body", { y: -2128 }, 8.904);
+    tl.set("#d-k30", { opacity: 1 }, 8.944);
+    tl.set("#d-body", { y: -2166 }, 8.944);
+    tl.set("#d-n31", { opacity: 1 }, 8.989);
+    tl.set("#d-body", { y: -2204 }, 8.989);
+    tl.set("#d-k31", { opacity: 1 }, 9.029);
+    tl.set("#d-body", { y: -2242 }, 9.029);
+    tl.set("#d-n32", { opacity: 1 }, 9.074);
+    tl.set("#d-body", { y: -2280 }, 9.074);
+    tl.set("#d-k32", { opacity: 1 }, 9.114);
+    tl.set("#d-body", { y: -2318 }, 9.114);
+    tl.set("#d-n33", { opacity: 1 }, 9.159);
+    tl.set("#d-body", { y: -2356 }, 9.159);
+    tl.set("#d-k33", { opacity: 1 }, 9.199);
+    tl.set("#d-body", { y: -2394 }, 9.199);
+    tl.set("#d-n34", { opacity: 1 }, 9.243);
+    tl.set("#d-body", { y: -2432 }, 9.243);
+    tl.set("#d-k34", { opacity: 1 }, 9.283);
+    tl.set("#d-body", { y: -2470 }, 9.283);
+    tl.set("#d-n35", { opacity: 1 }, 9.328);
+    tl.set("#d-body", { y: -2508 }, 9.328);
+    tl.set("#d-k35", { opacity: 1 }, 9.368);
+    tl.set("#d-body", { y: -2546 }, 9.368);
+    tl.set("#d-n36", { opacity: 1 }, 9.413);
+    tl.set("#d-body", { y: -2584 }, 9.413);
+    tl.set("#d-k36", { opacity: 1 }, 9.453);
+    tl.set("#d-body", { y: -2622 }, 9.453);
+    tl.set("#d-n37", { opacity: 1 }, 9.498);
+    tl.set("#d-body", { y: -2660 }, 9.498);
+    tl.set("#d-k37", { opacity: 1 }, 9.538);
+    tl.set("#d-body", { y: -2698 }, 9.538);
+    tl.set("#d-n38", { opacity: 1 }, 9.583);
+    tl.set("#d-body", { y: -2736 }, 9.583);
+    tl.set("#d-k38", { opacity: 1 }, 9.623);
+    tl.set("#d-body", { y: -2774 }, 9.623);
+    tl.set("#d-n39", { opacity: 1 }, 9.667);
+    tl.set("#d-body", { y: -2812 }, 9.667);
+    tl.set("#d-k39", { opacity: 1 }, 9.707);
+    tl.set("#d-body", { y: -2850 }, 9.707);
+    tl.set("#d-n40", { opacity: 1 }, 9.752);
+    tl.set("#d-body", { y: -2888 }, 9.752);
+    tl.set("#d-k40", { opacity: 1 }, 9.792);
+    tl.set("#d-body", { y: -2926 }, 9.792);
+    tl.set("#d-n41", { opacity: 1 }, 9.837);
+    tl.set("#d-body", { y: -2964 }, 9.837);
+    tl.set("#d-k41", { opacity: 1 }, 9.877);
+    tl.set("#d-body", { y: -3002 }, 9.877);
+    tl.set("#d-n42", { opacity: 1 }, 9.922);
+    tl.set("#d-body", { y: -3040 }, 9.922);
+    tl.set("#d-k42", { opacity: 1 }, 9.962);
+    tl.set("#d-body", { y: -3078 }, 9.962);
+    tl.set("#d-n43", { opacity: 1 }, 10.007);
+    tl.set("#d-body", { y: -3116 }, 10.007);
+    tl.set("#d-k43", { opacity: 1 }, 10.047);
+    tl.set("#d-body", { y: -3154 }, 10.047);
+    tl.set("#d-n44", { opacity: 1 }, 10.091);
+    tl.set("#d-body", { y: -3192 }, 10.091);
+    tl.set("#d-k44", { opacity: 1 }, 10.131);
+    tl.set("#d-body", { y: -3230 }, 10.131);
+    tl.set("#d-n45", { opacity: 1 }, 10.176);
+    tl.set("#d-body", { y: -3268 }, 10.176);
+    tl.set("#d-k45", { opacity: 1 }, 10.216);
+    tl.set("#d-body", { y: -3306 }, 10.216);
+    tl.set("#d-n46", { opacity: 1 }, 10.261);
+    tl.set("#d-body", { y: -3344 }, 10.261);
+    tl.set("#d-k46", { opacity: 1 }, 10.301);
+    tl.set("#d-body", { y: -3382 }, 10.301);
+    tl.set("#d-n47", { opacity: 1 }, 10.346);
+    tl.set("#d-body", { y: -3420 }, 10.346);
+    tl.set("#d-k47", { opacity: 1 }, 10.386);
+    tl.set("#d-body", { y: -3458 }, 10.386);
+    tl.set("#d-n48", { opacity: 1 }, 10.43);
+    tl.set("#d-body", { y: -3496 }, 10.43);
+    tl.set("#d-k48", { opacity: 1 }, 10.47);
+    tl.set("#d-body", { y: -3534 }, 10.47);
+    tl.set("#d-n49", { opacity: 1 }, 10.515);
+    tl.set("#d-body", { y: -3572 }, 10.515);
+    tl.set("#d-k49", { opacity: 1 }, 10.555);
+    tl.set("#d-body", { y: -3610 }, 10.555);
+    tl.set("#d-n50", { opacity: 1 }, 10.6);
+    tl.set("#d-body", { y: -3648 }, 10.6);
+    tl.set("#d-k50", { opacity: 1 }, 10.64);
+    tl.set("#d-body", { y: -3686 }, 10.64);
+    // Zoom through into the result
+    tl.to("#d-win", { scale: 1.35, y: 120, opacity: 0, filter: "blur(16px)", duration: 0.4, ease: "power3.in" }, 12.0);
+    tl.to("#d-title", { opacity: 0, filter: "blur(10px)", duration: 0.2, ease: "power2.in" }, 12.0);
+    window.__timelines["demo"] = tl;
+  </script>
+</template>
