@@ -4,19 +4,23 @@
     .cap { position: absolute; left: 120px; top: 372px; width: 768px; height: 190px; display: flex; align-items: flex-start; }
     .cap p { font-family: "Montserrat", sans-serif; font-weight: 600; font-size: 44px; line-height: 1.3; color: #f6ecd9; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
     .cap.hook p { font-family: "Playfair Display", serif; font-weight: 900; font-size: 64px; line-height: 1.12; color: #f6ecd9; }
+    .cap.ho p { font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 50px; line-height: 1.22; color: #f0c36a; }
+    .cap.ho .who { display: block; font-family: "Montserrat", sans-serif; font-style: normal; font-weight: 600; font-size: 28px; letter-spacing: 0.12em; text-transform: uppercase; color: #b9ab93; margin-bottom: 10px; }
     .cap.hook em { font-style: italic; color: #f0c36a; }
   </style>
   <div id="root" data-composition-id="caps" data-width="1080" data-height="1920">
     <div id="cap-0" class="clip cap hook" data-start="0.0" data-duration="2.5"><p id="cap-0-t">Bốn bát bánh đúc…<br><em>đổi được một cô vợ?</em></p></div>
     <div id="cap-1" class="clip cap " data-start="2.7" data-duration="6.6"><p id="cap-1-t">Năm 1945, nạn đói tràn qua làng quê miền Bắc.</p></div>
-    <div id="cap-2" class="clip cap " data-start="9.7" data-duration="6.1"><p id="cap-2-t">Tràng, anh dân ngụ cư nghèo, ngày ngày kéo xe thóc thuê.</p></div>
-    <div id="cap-3" class="clip cap " data-start="16.2" data-duration="3.7"><p id="cap-3-t">Một câu đùa, bốn bát bánh đúc…</p></div>
-    <div id="cap-4" class="clip cap " data-start="20.0" data-duration="3.8"><p id="cap-4-t">…và người đàn bà xa lạ theo anh về nhà.</p></div>
-    <div id="cap-5" class="clip cap " data-start="24.2" data-duration="3.3"><p id="cap-5-t">Bà cụ Tứ thương con, thương cả người đàn bà ấy.</p></div>
-    <div id="cap-6" class="clip cap " data-start="27.7" data-duration="2.9"><p id="cap-6-t">Sáng hôm sau, căn nhà như đổi khác.</p></div>
-    <div id="cap-7" class="clip cap " data-start="30.8" data-duration="3.0"><p id="cap-7-t">Bữa đầu chỉ có nồi cháo cám đắng chát, nhưng bà cụ toàn nói chuyện vui.</p></div>
-    <div id="cap-8" class="clip cap " data-start="34.2" data-duration="3.6"><p id="cap-8-t">Ngoài kia, tiếng trống thúc dồn dập.</p></div>
-    <div id="cap-9" class="clip cap " data-start="38.0" data-duration="3.8"><p id="cap-9-t">Trong óc Tràng hiện lên đoàn người và lá cờ đỏ bay phấp phới.</p></div>
+    <div id="cap-2" class="clip cap " data-start="9.7" data-duration="3.7"><p id="cap-2-t">Tràng, anh dân ngụ cư nghèo, ngày ngày kéo xe thóc thuê.</p></div>
+    <div id="cap-3" class="clip cap ho" data-start="13.6" data-duration="4.7"><p id="cap-3-t"><span class="who">Tràng hò:</span>Muốn ăn cơm trắng mấy giò,<br>Lại đây mà đẩy xe bò với anh.</p></div>
+    <div id="cap-4" class="clip cap " data-start="18.7" data-duration="3.6"><p id="cap-4-t">Một câu đùa, bốn bát bánh đúc…</p></div>
+    <div id="cap-5" class="clip cap " data-start="22.5" data-duration="3.8"><p id="cap-5-t">…và người đàn bà xa lạ theo anh về nhà.</p></div>
+    <div id="cap-6" class="clip cap " data-start="26.7" data-duration="5.6"><p id="cap-6-t">Cả xóm ngơ ngác: anh Tràng có vợ!</p></div>
+    <div id="cap-7" class="clip cap " data-start="32.7" data-duration="6.1"><p id="cap-7-t">Bà cụ Tứ lặng đi… rồi thương con, thương cả người đàn bà ấy.</p></div>
+    <div id="cap-8" class="clip cap " data-start="39.2" data-duration="5.1"><p id="cap-8-t">Sáng hôm sau, căn nhà như đổi khác.</p></div>
+    <div id="cap-9" class="clip cap " data-start="44.7" data-duration="5.6"><p id="cap-9-t">Bữa đầu chỉ có nồi cháo cám đắng chát, nhưng bà cụ toàn nói chuyện vui.</p></div>
+    <div id="cap-10" class="clip cap " data-start="50.7" data-duration="3.6"><p id="cap-10-t">Ngoài kia, tiếng trống thúc dồn dập.</p></div>
+    <div id="cap-11" class="clip cap " data-start="54.5" data-duration="3.8"><p id="cap-11-t">Trong óc Tràng hiện lên đoàn người và lá cờ đỏ bay phấp phới.</p></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
@@ -25,21 +29,25 @@
     tl.fromTo("#cap-1-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 2.7);
     tl.to("#cap-1-t", { opacity: 0, duration: 0.25, ease: "power1.in" }, 9.0);
     tl.fromTo("#cap-2-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 9.7);
-    tl.to("#cap-2-t", { opacity: 0, duration: 0.25, ease: "power1.in" }, 15.5);
-    tl.fromTo("#cap-3-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 16.2);
-    tl.to("#cap-3-t", { opacity: 0, duration: 0.25, ease: "power1.in" }, 19.6);
-    tl.fromTo("#cap-4-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 20.0);
-    tl.to("#cap-4-t", { opacity: 0, duration: 0.25, ease: "power1.in" }, 23.5);
-    tl.fromTo("#cap-5-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 24.2);
-    tl.to("#cap-5-t", { opacity: 0, duration: 0.25, ease: "power1.in" }, 27.2);
-    tl.fromTo("#cap-6-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 27.7);
-    tl.to("#cap-6-t", { opacity: 0, duration: 0.25, ease: "power1.in" }, 30.3);
-    tl.fromTo("#cap-7-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 30.8);
-    tl.to("#cap-7-t", { opacity: 0, duration: 0.25, ease: "power1.in" }, 33.5);
-    tl.fromTo("#cap-8-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 34.2);
-    tl.to("#cap-8-t", { opacity: 0, duration: 0.25, ease: "power1.in" }, 37.5);
-    tl.fromTo("#cap-9-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 38.0);
-    tl.to("#cap-9-t", { opacity: 0, duration: 0.25, ease: "power1.in" }, 41.5);
+    tl.to("#cap-2-t", { opacity: 0, duration: 0.25, ease: "power1.in" }, 13.1);
+    tl.fromTo("#cap-3-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 13.6);
+    tl.to("#cap-3-t", { opacity: 0, duration: 0.25, ease: "power1.in" }, 18.0);
+    tl.fromTo("#cap-4-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 18.7);
+    tl.to("#cap-4-t", { opacity: 0, duration: 0.25, ease: "power1.in" }, 22.0);
+    tl.fromTo("#cap-5-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 22.5);
+    tl.to("#cap-5-t", { opacity: 0, duration: 0.25, ease: "power1.in" }, 26.0);
+    tl.fromTo("#cap-6-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 26.7);
+    tl.to("#cap-6-t", { opacity: 0, duration: 0.25, ease: "power1.in" }, 32.0);
+    tl.fromTo("#cap-7-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 32.7);
+    tl.to("#cap-7-t", { opacity: 0, duration: 0.25, ease: "power1.in" }, 38.5);
+    tl.fromTo("#cap-8-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 39.2);
+    tl.to("#cap-8-t", { opacity: 0, duration: 0.25, ease: "power1.in" }, 44.0);
+    tl.fromTo("#cap-9-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 44.7);
+    tl.to("#cap-9-t", { opacity: 0, duration: 0.25, ease: "power1.in" }, 50.0);
+    tl.fromTo("#cap-10-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 50.7);
+    tl.to("#cap-10-t", { opacity: 0, duration: 0.25, ease: "power1.in" }, 54.0);
+    tl.fromTo("#cap-11-t", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 54.5);
+    tl.to("#cap-11-t", { opacity: 0, duration: 0.25, ease: "power1.in" }, 58.0);
     window.__timelines["caps"] = tl;
   </script>
 </template>

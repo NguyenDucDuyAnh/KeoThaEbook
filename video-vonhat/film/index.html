@@ -38,31 +38,34 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="46" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="62.5" data-width="1080" data-height="1920">
       <div id="ground"></div>
       <div id="glow"></div>
 
-      <div id="hdr" class="clip" data-start="0" data-duration="42" data-track-index="5">VỢ NHẶT <span>· Kim Lân</span></div>
+      <div id="hdr" class="clip" data-start="0" data-duration="58.5" data-track-index="5">VỢ NHẶT <span>· Kim Lân</span></div>
 
       <!-- Footage (Gemini clips) -->
       <video id="v-hook" class="clip shot" src="assets/canh3.mp4" data-start="0" data-duration="2.5" data-media-start="2.5" data-track-index="0" data-has-audio="true" data-volume="0.8" playsinline></video>
       <video id="v1" class="clip shot" src="assets/canh1.mp4" data-start="2.5" data-duration="7" data-media-start="0" data-track-index="0" data-has-audio="true" data-volume="1" data-fade-in="0.4" playsinline></video>
-      <video id="v2" class="clip shot" src="assets/canh2.mp4" data-start="9.5" data-duration="6.5" data-media-start="0.5" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
-      <video id="v3" class="clip shot" src="assets/canh3.mp4" data-start="16" data-duration="8" data-media-start="0" data-track-index="0" data-has-audio="true" data-volume="1.2" playsinline></video>
+      <video id="v2" class="clip shot" src="assets/canh2.mp4" data-start="9.5" data-duration="9" data-media-start="0.5" data-track-index="0" data-has-audio="true" data-volume="1" playsinline></video>
+      <video id="v3" class="clip shot" src="assets/canh3.mp4" data-start="18.5" data-duration="8" data-media-start="0" data-track-index="0" data-has-audio="true" data-volume="1.2" playsinline></video>
 
       <!-- Image scenes -->
-      <div id="s5" data-composition-id="s5" data-composition-src="compositions/s5.html" data-start="24" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
-      <div id="s6" data-composition-id="s6" data-composition-src="compositions/s6.html" data-start="34" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
-      <div id="s7" data-composition-id="s7" data-composition-src="compositions/s7.html" data-start="42" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s4a" data-composition-id="s4a" data-composition-src="compositions/s4a.html" data-start="26.5" data-duration="6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s4b" data-composition-id="s4b" data-composition-src="compositions/s4b.html" data-start="32.5" data-duration="6.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s4c" data-composition-id="s4c" data-composition-src="compositions/s4c.html" data-start="39" data-duration="5.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s5" data-composition-id="s5" data-composition-src="compositions/s5.html" data-start="44.5" data-duration="6" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s6" data-composition-id="s6" data-composition-src="compositions/s6.html" data-start="50.5" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s7" data-composition-id="s7" data-composition-src="compositions/s7.html" data-start="58.5" data-duration="4" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
 
       <div id="dip"></div>
       <div id="frame-line"></div>
 
       <!-- Captions -->
-      <div id="caps" data-composition-id="caps" data-composition-src="compositions/caps.html" data-start="0" data-duration="46" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+      <div id="caps" data-composition-id="caps" data-composition-src="compositions/caps.html" data-start="0" data-duration="62.5" data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920"></div>
 
       <!-- Sound bed for the still scenes -->
-      <audio id="amb" src="assets/ambience.m4a" data-start="24" data-duration="22" data-track-index="6" data-volume="0.9" data-fade-out="2"></audio>
+      <audio id="amb" src="assets/ambience.m4a" data-start="26.5" data-duration="36" data-track-index="6" data-volume="0.9" data-fade-out="2"></audio>
     </div>
     <script>
       const tl = gsap.timeline({ paused: true });
@@ -70,11 +73,13 @@
       tl.set("#ground", { backgroundColor: "#1d1a16" }, 0);
       tl.to("#ground", { backgroundColor: "#17181b", duration: 0.6 }, 2.4);
       tl.to("#ground", { backgroundColor: "#1e1b17", duration: 1.0 }, 9.2);
-      tl.to("#ground", { backgroundColor: "#2b1c0e", duration: 1.2 }, 23.6);
-      tl.to("#ground", { backgroundColor: "#3a120a", duration: 1.4 }, 33.6);
-      tl.to("#ground", { backgroundColor: "#2a0b07", duration: 1.0 }, 41.6);
+      tl.to("#ground", { backgroundColor: "#211a26", duration: 1.0 }, 26.1);
+      tl.to("#ground", { backgroundColor: "#1a120b", duration: 1.0 }, 32.1);
+      tl.to("#ground", { backgroundColor: "#2b1c0e", duration: 1.2 }, 38.6);
+      tl.to("#ground", { backgroundColor: "#3a120a", duration: 1.4 }, 50.1);
+      tl.to("#ground", { backgroundColor: "#2a0b07", duration: 1.0 }, 58.1);
       // Short dips to dark on every cut
-      [2.5, 9.5, 16, 24, 34].forEach((t) => {
+      [2.5, 9.5, 18.5, 26.5, 32.5, 39, 44.5, 50.5].forEach((t) => {
         tl.fromTo("#dip", { opacity: 0 }, { opacity: 1, duration: 0.16, ease: "power1.in", immediateRender: false }, t - 0.16);
         tl.to("#dip", { opacity: 0, duration: 0.32, ease: "power1.out" }, t);
       });

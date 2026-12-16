@@ -1,0 +1,15 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s4a-box { position: absolute; left: 0; top: 580px; width: 1080px; height: 720px; overflow: hidden; }
+    #s4a-img { position: absolute; left: -100px; top: 0; width: 1280px; height: 720px; transform-origin: 55% 45%; }
+  </style>
+  <div id="root" data-composition-id="s4a" data-width="1080" data-height="1920">
+    <div id="s4a-box" data-layout-allow-overflow><img id="s4a-img" src="assets/anh4.jpg" alt="" /></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4a-img", { scale: 1.04, x: 70 }, { ...{ scale: 1.12, x: -50 }, duration: 6, ease: "sine.inOut" }, 0);
+    window.__timelines["s4a"] = tl;
+  </script>
+</template>
