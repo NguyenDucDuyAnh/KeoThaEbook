@@ -117,7 +117,8 @@ Tool miễn phí và sẽ luôn có bản miễn phí. Nếu thấy hữu ích, 
 
 ## Điều khoản & bản quyền
 
-- Miễn phí sử dụng và chia sẻ nguyên vẹn; **không được bán lại** khi chưa hỏi tác giả. Chi tiết trong `LICENSE.txt`.
+- Miễn phí sử dụng và chia sẻ. **Được sửa code** để dùng riêng hoặc gửi góp ý; chia sẻ bản đã sửa thì phải miễn phí, giữ dòng bản quyền và ghi rõ là bản sửa đổi.
+- **Không được bán lại** (kể cả bản đã sửa) khi chưa hỏi tác giả. Chi tiết trong [`LICENSE.txt`](LICENSE.txt).
 - Tool **không gỡ DRM**. Chỉ dùng với sách bạn có quyền sử dụng.
 - Calibre là phần mềm riêng (GPL v3), bạn tự cài; Calibre không nằm trong gói này.
 - Kéo Thả Ebook là công cụ độc lập, không liên kết với Amazon. Kindle là nhãn hiệu của Amazon.com, Inc.

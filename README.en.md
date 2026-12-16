@@ -80,7 +80,9 @@ Open an issue in **[Issues](../../issues/new/choose)**. Please include your Kind
 
 ## License & legal
 
-- Free to use and to share unmodified. **No reselling** without the author's permission. The binding terms are in [`LICENSE.txt`](LICENSE.txt) (Vietnamese); this line is only a summary.
+- Free to use and share. **You may modify the code** for your own use or to contribute back. Modified copies may be shared only for free, keeping the copyright line and clearly marked as modified, with a link to the original.
+- **No selling** (including modified versions) without the author's permission.
+- The binding terms are in [`LICENSE.txt`](LICENSE.txt) (Vietnamese); these lines are only a summary.
 - Use it only with books you have the right to use. It does not remove DRM.
 - Calibre is separate software (GPL v3) that you install yourself; it is not bundled.
 - Not affiliated with Amazon. Kindle is a trademark of Amazon.com, Inc. or its affiliates.
