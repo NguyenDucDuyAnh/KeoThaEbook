@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  Kéo Thả Ebook v1.5: chuyển sách (EPUB, Word, PDF, truyện tranh...) sang AZW3 bằng Calibre
+  Kéo Thả Ebook v1.6: chuyển sách (EPUB, Word, PDF, truyện tranh...) sang AZW3 bằng Calibre
   rồi chép vào Kindle qua cáp USB.
 
 .DESCRIPTION
@@ -84,7 +84,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
-$Version = '1.5'
+$Version = '1.6'
 
 function Exit-Tool([int]$code) {
     if ($Pause) { Write-Host ''; [void](Read-Host 'Nhấn Enter để đóng') }
@@ -421,21 +421,78 @@ function Test-StopKey {
     return $false
 }
 
-# Chạy Calibre ở nền, vừa chạy vừa canh phím dừng. Bấm dừng thì tắt luôn Calibre.
-function Invoke-Calibre([string]$in, [string]$out, [string[]]$extra, [string]$logBase) {
+# --- Đồng hồ và tiến độ ---
+# PDF từ cỡ này trở lên thì báo trước là sẽ lâu.
+$BigPdfBytes = 5MB
+
+function Format-Clock([TimeSpan]$t) {
+    if ($t.TotalHours -ge 1) { return '{0}:{1:00}:{2:00}' -f [int][Math]::Floor($t.TotalHours), $t.Minutes, $t.Seconds }
+    return '{0:00}:{1:00}' -f $t.Minutes, $t.Seconds
+}
+
+function Format-Duration([TimeSpan]$t) {
+    if ($t.TotalHours -ge 1) { return '{0} giờ {1} phút {2} giây' -f [int][Math]::Floor($t.TotalHours), $t.Minutes, $t.Seconds }
+    if ($t.TotalMinutes -ge 1) { return '{0} phút {1} giây' -f $t.Minutes, $t.Seconds }
+    return '{0} giây' -f [Math]::Max(1, [int][Math]::Round($t.TotalSeconds))
+}
+
+# Dòng trạng thái tự ghi đè lên chính nó. Gọi với chuỗi rỗng để xoá dòng.
+# Đầu ra bị chuyển hướng (không phải cửa sổ thật) thì không vẽ.
+$script:statusLen = 0
+function Write-Status([string]$text) {
+    try {
+        if ([Console]::IsOutputRedirected) { return }
+        $max = [Math]::Max(10, [Console]::WindowWidth - 1)   # không để tràn sang dòng thứ hai
+        if ($text.Length -gt $max) { $text = $text.Substring(0, $max) }
+        $pad = [Math]::Min($max, [Math]::Max($script:statusLen, $text.Length))
+        Write-Host ("`r" + $text.PadRight($pad)) -NoNewline -ForegroundColor DarkCyan
+        if (-not $text) { Write-Host "`r" -NoNewline }
+        $script:statusLen = $text.Length
+    } catch { }
+}
+
+# Ghi nhật ký. Không ghi được (thư mục chỉ đọc...) thì bỏ qua, không làm hỏng việc chuyển sách.
+function Write-ToolLog([string[]]$lines) {
+    try { Add-Content -LiteralPath $logFile -Encoding UTF8 -Value $lines -WhatIf:$false } catch { }
+}
+
+# Chạy Calibre ở nền, vừa chạy vừa hiện đồng hồ, phần trăm và canh phím dừng. Bấm dừng thì tắt luôn Calibre.
+function Invoke-Calibre([string]$in, [string]$out, [string[]]$extra, [string]$logBase, [Diagnostics.Stopwatch]$clock) {
     $argLine = (@($in, $out, '--output-profile', $OutputProfile) + $extra | ForEach-Object { '"' + $_ + '"' }) -join ' '
     $proc = Start-Process -FilePath $Calibre -ArgumentList $argLine -NoNewWindow -PassThru `
         -RedirectStandardOutput "$logBase.out" -RedirectStandardError "$logBase.err"
     [void]$proc.Handle   # PowerShell 5.1 cần giữ handle thì mới đọc được ExitCode
-    while (-not $proc.WaitForExit(250)) {
-        if (Test-StopKey) {
-            # Tắt Calibre và các tiến trình con của nó (chỉ của lượt này, không đụng tiến trình khác)
-            $ErrorActionPreference = 'SilentlyContinue'
-            & taskkill.exe /PID $proc.Id /T /F 2>&1 | Out-Null
-            $ErrorActionPreference = 'Stop'
-            [void]$proc.WaitForExit(5000)
-            return @{ Stopped = $true }
+    $reader = $null; $tail = ''; $percent = -1
+    try {
+        while (-not $proc.WaitForExit(250)) {
+            if (Test-StopKey) {
+                # Tắt Calibre và các tiến trình con của nó (chỉ của lượt này, không đụng tiến trình khác)
+                $ErrorActionPreference = 'SilentlyContinue'
+                & taskkill.exe /PID $proc.Id /T /F 2>&1 | Out-Null
+                $ErrorActionPreference = 'Stop'
+                [void]$proc.WaitForExit(5000)
+                return @{ Stopped = $true }
+            }
+            # Calibre in ra các dòng kiểu "34% Running transforms on e-book...": đọc tiếp phần mới ghi
+            try {
+                if (-not $reader) {
+                    $fs = [IO.File]::Open("$logBase.out", 'Open', 'Read', 'ReadWrite, Delete')
+                    $reader = New-Object IO.StreamReader($fs, [Text.Encoding]::UTF8)
+                }
+                $tail += $reader.ReadToEnd()
+                foreach ($m in [regex]::Matches($tail, '(?m)^(\d{1,3})% ')) {
+                    $v = [int]$m.Groups[1].Value
+                    if ($v -le 100 -and $v -gt $percent) { $percent = $v }
+                }
+                $tail = $tail.Substring($tail.LastIndexOf("`n") + 1)   # giữ lại dòng đang ghi dở
+            } catch { }   # không đọc được % thì vẫn còn đồng hồ
+            $status = '  Đang chuyển... ' + (Format-Clock $clock.Elapsed)
+            if ($percent -ge 0) { $status += " | $percent%" }
+            Write-Status $status
         }
+    } finally {
+        if ($reader) { $reader.Dispose() }
+        Write-Status ''
     }
     $log = ((Get-Content -LiteralPath "$logBase.out", "$logBase.err" -ErrorAction SilentlyContinue) | Out-String)
     return @{ Stopped = $false; Code = $proc.ExitCode; Log = $log }
@@ -514,6 +571,7 @@ function Invoke-Batch([string[]]$src) {
     $work = Join-Path $env:TEMP ('keothaebook-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
     [void][System.IO.Directory]::CreateDirectory($work)
     $ok = 0; $failed = @(); $i = 0; $stopped = $false
+    $batchClock = [Diagnostics.Stopwatch]::StartNew()
     if ($todo.Count -gt 0) { Write-Host '(Muốn dừng giữa chừng: bấm Q, Esc hoặc Ctrl+C)' -ForegroundColor DarkGray }
     # Ctrl+C thành phím bình thường để dừng gọn gàng thay vì tắt ngang cả cửa sổ
     $oldCtrlC = $null
@@ -526,6 +584,10 @@ function Invoke-Batch([string[]]$src) {
             $out = Join-Path $work ($f.BaseName + '.azw3')
             Write-Host ("[{0}/{1}] {2}" -f $i, $todo.Count, $f.Name)
             if (-not $PSCmdlet.ShouldProcess($f.Name, 'Chuyển sang AZW3 và chép vào Kindle')) { continue }
+            $clock = [Diagnostics.Stopwatch]::StartNew()
+            if ($ext -eq 'pdf' -and $f.Length -ge $BigPdfBytes) {
+                Write-Host ('  PDF nặng ({0:N1} MB): có thể mất vài phút, % có lúc đứng yên khá lâu. Cứ để chạy nhé.' -f ($f.Length / 1MB)) -ForegroundColor Yellow
+            }
             try {
                 $in = $f.FullName
                 if ($ext -eq 'doc') {
@@ -534,24 +596,30 @@ function Invoke-Batch([string[]]$src) {
                 }
                 $extra = @()
                 if ($ext -eq 'pdf') { $extra = @('--enable-heuristics') }
-                $r = Invoke-Calibre $in $out $extra (Join-Path $work "calibre-$i")
+                $r = Invoke-Calibre $in $out $extra (Join-Path $work "calibre-$i") $clock
                 if ($r.Stopped) { $stopped = $true; Write-Host '  Đã dừng, cuốn này chưa được chép.' -ForegroundColor Yellow; break }
                 if ($r.Code -ne 0 -or -not (Test-Path -LiteralPath $out)) {
-                    Add-Content -LiteralPath $logFile -Encoding UTF8 -Value (
-                        "===== $(Get-Date -Format s) | $($f.FullName) | exit $($r.Code)", $r.Log)
+                    Write-ToolLog "===== $(Get-Date -Format s) | $($f.FullName) | exit $($r.Code)", $r.Log
                     if ($r.Log -match 'DRM') { throw 'Sách có DRM (khoá bản quyền của cửa hàng): tool không hỗ trợ, bỏ qua.' }
                     throw "Calibre lỗi (exit $($r.Code)), xem KeoThaEbook.log"
                 }
                 # Chép ra tên tạm rồi mới đổi tên, để nếu bị tắt ngang thì Kindle không giữ file dở dang
                 $final = Join-Path $docs ($f.BaseName + '.azw3')
                 $partial = "$final.stktmp"
-                Copy-Item -LiteralPath $out -Destination $partial -Force
-                Move-Item -LiteralPath $partial -Destination $final -Force
+                Write-Status '  Đang chép vào Kindle...'
+                try {
+                    Copy-Item -LiteralPath $out -Destination $partial -Force
+                    Move-Item -LiteralPath $partial -Destination $final -Force
+                } finally { Write-Status '' }
                 $existing[$f.BaseName.ToLowerInvariant()] = $true
                 $ok++; $script:okTotal++
-                Write-Host '  OK' -ForegroundColor Green
+                $took = Format-Duration $clock.Elapsed
+                Write-Host "  XONG ($took)" -ForegroundColor Green
+                Write-ToolLog "$(Get-Date -Format s) | XONG | $($f.Name) | $took"
             } catch {
-                Write-Warning "  $($_.Exception.Message)"
+                $msg = $_.Exception.Message; $took = Format-Duration $clock.Elapsed
+                Write-Warning "  LỖI sau ${took}: $msg"
+                Write-ToolLog "$(Get-Date -Format s) | LỖI | $($f.Name) | $took | $msg"
                 $failed += $f.Name
             }
         }
@@ -581,14 +649,18 @@ function Invoke-Batch([string[]]$src) {
     }
 
     # --- Tổng kết ---
+    $total = Format-Duration $batchClock.Elapsed
     Write-Host ''
     if ($stopped) {
         $left = $todo.Count - $ok - $failed.Count
         Write-Host ("===> ĐÃ DỪNG: đã chép {0} cuốn, còn {1} cuốn chưa chép." -f $ok, $left) -ForegroundColor Yellow
+        Write-Host "     Tổng thời gian: $total" -ForegroundColor Yellow
+        Write-ToolLog "$(Get-Date -Format s) | ĐÃ DỪNG | đã chép $ok, còn $left | $total"
         Write-Host '     Lần sau kéo lại đúng các file đó, tool sẽ tự bỏ qua những cuốn đã chép.' -ForegroundColor DarkGray
     } elseif ($todo.Count -gt 0) {
         $color = if ($failed.Count) { 'Yellow' } else { 'Green' }
         Write-Host ("===> XONG: đã chép {0}/{1} cuốn vào Kindle." -f $ok, $todo.Count) -ForegroundColor $color
+        Write-Host "     Tổng thời gian: $total" -ForegroundColor $color
     }
     if ($RemoveOriginal) { Write-Host "Đã xoá file gốc trùng: $removed" }
     if ($failed.Count) {

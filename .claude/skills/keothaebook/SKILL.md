@@ -22,12 +22,17 @@ Tool miễn phí cho Windows: kéo thả sách (EPUB, Word, PDF, truyện tranh.
 |---|---|
 | `KeoThaEbook.ps1` | Toàn bộ logic. **UTF-8 có BOM + CRLF**, chạy trên **Windows PowerShell 5.1** |
 | `KeoThaEbook.bat` | Gọi ps1 với `-ExecutionPolicy Bypass -Pause`, `chcp 65001`. CRLF, ASCII |
+| `KeoThaEbook.sh` | Bản Linux/macOS, cùng tính năng. LF, phải chạy trên **bash 3.2** (macOS). Sửa tính năng thì sửa cả hai bản |
+| `KeoThaEbook.command` | macOS: bấm đúp để mở `KeoThaEbook.sh` |
+| `README-Linux-macOS.md` | Hướng dẫn riêng, nằm trong zip Linux/macOS |
+| `tests/test_unix.py` | Test bản Linux/macOS (Kindle giả, terminal giả lập) |
+| `.github/release-notes.md` | Mô tả Release, sửa lại cho mỗi bản mới |
 | `README.md` / `README.en.md` | Hướng dẫn (VI là chính). Nằm cả trong zip cho người dùng |
 | `CHANGELOG.md` | Lịch sử phiên bản, bản mới trên cùng, dạng `## [1.6] - YYYY-MM-DD` |
 | `LICENSE.txt` | Điều khoản riêng: miễn phí, được sửa code, **cấm bán lại**. Không phải open source; đừng gọi là "open source" |
 | `tests/Test-KeoThaEbook.ps1` | Test tự động (ASCII-only). Tạo Kindle giả trong %TEMP% |
 | `.github/workflows/test.yml` | Mỗi lần push `main`/PR: PSScriptAnalyzer + cài Calibre (choco) + chạy test trên windows-latest |
-| `.github/workflows/release.yml` | Khi Release được Publish: kiểm tag khớp `$Version`, đóng zip (ps1, bat, README.md, CHANGELOG.md, LICENSE.txt), đính vào Release |
+| `.github/workflows/release.yml` | Khi Release được Publish: kiểm tag khớp `$Version`, đóng 2 zip (Windows, Linux-macOS), đính vào Release. Đẩy tag `vX.Y` thì tự tạo Release |
 
 Luồng chính trong ps1: tìm Calibre (`-Calibre` → `calibre-path.txt` → vị trí quen thuộc/registry → quét ổ đĩa → hỏi người dùng) → tìm Kindle (ổ có `documents` + `system`) → `Invoke-Batch` (gom file, lọc trùng/đã có, `Invoke-Calibre`, chép qua `.stktmp` rồi đổi tên) → vòng lặp kéo thả khi `-Pause`.
 
@@ -53,7 +58,7 @@ Luồng chính trong ps1: tìm Calibre (`-Calibre` → `calibre-path.txt` → v�
 1. Sửa code + thêm test.
 2. Đổi số phiên bản ở **4 chỗ** (test sẽ báo nếu quên): `$Version` và dòng `.SYNOPSIS` trong ps1; dòng đầu `README.md`; dòng đầu `README.en.md`; mục mới trên cùng `CHANGELOG.md`. Nếu cần, cập nhật mục "Lịch sử phiên bản" ngắn trong `README.md`.
 3. Commit, push `main`, chờ Test xanh.
-4. **Claude không tạo được Release** (phiên Claude Code bị chặn tạo/sửa Release). Soạn sẵn mô tả rồi hướng dẫn tác giả:
+4. Sửa `VERSION` trong `KeoThaEbook.sh`, tiêu đề `README-Linux-macOS.md` và `.github/release-notes.md`, rồi đẩy tag `v1.6`: workflow tự tạo Release. Không đẩy được tag thì hướng dẫn tác giả:
    `https://github.com/NguyenDucDuyAnh/KeoThaEbook/releases/new` → **Tag: Select tag** → gõ `v1.6` → bấm "+ Create new tag" → Title `Kéo Thả Ebook v1.6` → dán mô tả → **Publish release**.
    Sửa Release đã có: nút ✏️ cạnh "Compare" → **Update release**.
 5. Khoảng 1 phút sau, kiểm tra zip đã được đính kèm:

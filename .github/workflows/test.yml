@@ -1,10 +1,10 @@
-# Tự động kiểm tra tool trên máy Windows ảo của GitHub mỗi khi có thay đổi.
-# Automatically tests the tool on a GitHub-hosted Windows machine on every change.
+# Tự động kiểm tra tool trên máy ảo Windows, Ubuntu và macOS của GitHub mỗi khi có thay đổi.
+# Automatically tests the tool on GitHub-hosted Windows, Ubuntu and macOS machines on every change.
 name: Test
 
 on:
   push:
-    branches: [main]
+    branches: ['**']
   pull_request:
   workflow_dispatch:
 
@@ -31,3 +31,29 @@ jobs:
       - name: Run tests (Windows PowerShell 5.1)
         shell: powershell
         run: .\tests\Test-KeoThaEbook.ps1
+
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lint (shellcheck)
+        if: runner.os == 'Linux'
+        run: shellcheck -S warning KeoThaEbook.sh KeoThaEbook.command
+
+      - name: Install Calibre (Ubuntu)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq calibre
+
+      - name: Install Calibre (macOS)
+        if: runner.os == 'macOS'
+        run: brew install --cask calibre
+
+      # /bin/bash trên macOS là bản 3.2, đúng bản người dùng Mac có sẵn
+      - name: Run tests
+        run: python3 tests/test_unix.py

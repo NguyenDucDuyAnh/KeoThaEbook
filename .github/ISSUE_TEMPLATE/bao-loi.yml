@@ -11,8 +11,8 @@ body:
     id: version
     attributes:
       label: Bản Kéo Thả Ebook / Tool version
-      description: Dòng đầu tiên trong cửa sổ, ví dụ "Kéo Thả Ebook v1.5"
-      placeholder: v1.5
+      description: Dòng đầu tiên trong cửa sổ, ví dụ "Kéo Thả Ebook v1.6"
+      placeholder: v1.6
     validations:
       required: true
   - type: input
@@ -23,8 +23,8 @@ body:
   - type: dropdown
     id: windows
     attributes:
-      label: Windows
-      options: [Windows 11, Windows 10, Khác / Other]
+      label: Hệ điều hành / Operating system
+      options: [Windows 11, Windows 10, macOS, Linux, Khác / Other]
     validations:
       required: true
   - type: textarea
@@ -44,7 +44,7 @@ body:
     id: log
     attributes:
       label: Nội dung file KeoThaEbook.log (nếu có) / Log file
-      description: File nằm cạnh KeoThaEbook.bat. Mở bằng Notepad, copy toàn bộ dán vào đây.
+      description: File nằm cạnh KeoThaEbook.bat (hoặc KeoThaEbook.sh). Mở bằng Notepad, copy toàn bộ dán vào đây.
       render: text
   - type: checkboxes
     id: checks

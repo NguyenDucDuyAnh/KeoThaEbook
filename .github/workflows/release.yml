@@ -1,13 +1,18 @@
-# Khi tác giả bấm "Publish release" với tag dạng v1.6, GitHub tự đóng gói
-# file zip cho người dùng và đính kèm vào Release đó.
+# Đẩy tag dạng v1.6 lên (hoặc bấm "Publish release" với tag đó) thì GitHub tự đóng gói
+# file zip và đính kèm vào Release. Chưa có Release thì tự tạo, mô tả lấy từ .github/release-notes.md.
 name: Release
 
 on:
+  push:
+    tags: ['v*']
   release:
     types: [published]
 
 permissions:
   contents: write
+
+concurrency:
+  group: release-${{ github.ref_name }}
 
 jobs:
   package:
@@ -15,28 +20,33 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check tag matches $Version in the script
+      - name: Check tag matches the version in the scripts
         run: |
           tag="${GITHUB_REF_NAME#v}"
           ver=$(grep -oP "^\\\$Version = '\K[\d.]+" KeoThaEbook.ps1)
-          echo "tag=$tag script=$ver"
-          if [ "$tag" != "$ver" ]; then
-            echo "::error::Tag v$tag does not match \$Version '$ver' in KeoThaEbook.ps1"
+          sh_ver=$(grep -oP "^VERSION='\K[\d.]+" KeoThaEbook.sh)
+          echo "tag=$tag ps1=$ver sh=$sh_ver"
+          if [ "$tag" != "$ver" ] || [ "$tag" != "$sh_ver" ]; then
+            echo "::error::Tag v$tag does not match the scripts (ps1 '$ver', sh '$sh_ver')"
             exit 1
           fi
+          grep -qF "KeoThaEbook-v$tag.zip" .github/release-notes.md || { echo "::error::release-notes.md is for another version"; exit 1; }
           # .gitattributes must have given the Windows files CRLF line endings
           if grep -qP '[^\r]$' KeoThaEbook.ps1 KeoThaEbook.bat; then
             echo "::error::KeoThaEbook.ps1/.bat are not CRLF"; exit 1
           fi
 
-      - name: Build zip
+      - name: Build zips
         run: |
-          name="KeoThaEbook-v${GITHUB_REF_NAME#v}.zip"
-          zip -X "$name" KeoThaEbook.ps1 KeoThaEbook.bat README.md CHANGELOG.md LICENSE.txt
-          unzip -l "$name"
-          echo "ZIP=$name" >> "$GITHUB_ENV"
+          base="KeoThaEbook-$GITHUB_REF_NAME"
+          zip -X "$base.zip" KeoThaEbook.ps1 KeoThaEbook.bat README.md CHANGELOG.md LICENSE.txt
+          zip -X "$base-Linux-macOS.zip" KeoThaEbook.sh KeoThaEbook.command README-Linux-macOS.md CHANGELOG.md LICENSE.txt
+          unzip -l "$base.zip"; unzip -Z "$base-Linux-macOS.zip"
 
-      - name: Attach zip to the release
+      - name: Create the release if needed and attach the zips
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$GITHUB_REF_NAME" "$ZIP" --clobber
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "Kéo Thả Ebook $GITHUB_REF_NAME" --notes-file .github/release-notes.md
+          gh release upload "$GITHUB_REF_NAME" KeoThaEbook-*.zip --clobber

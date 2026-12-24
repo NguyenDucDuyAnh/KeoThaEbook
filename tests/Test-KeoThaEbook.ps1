@@ -138,6 +138,10 @@ if (-not $Calibre) {
     $leftovers = @(Get-ChildItem -LiteralPath $docs -Filter *.stktmp -Recurse)
     Check ($leftovers.Count -eq 0) 'No half-copied .stktmp files left on the Kindle'
 
+    # v1.6: the log records every finished book with its duration
+    $logText = [IO.File]::ReadAllText((Join-Path $tool 'KeoThaEbook.log'), $utf8)
+    Check ($logText -match '\| XONG \| page\.html \| \d+') 'Log records finished books with their duration'
+
     # 4c. Running again skips books that already have an AZW3
     $before = (Get-Item -LiteralPath $azwKindle).LastWriteTimeUtc
     Start-Sleep -Seconds 1

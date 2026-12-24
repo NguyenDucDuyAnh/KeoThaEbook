@@ -1,4 +1,4 @@
-# Kéo Thả Ebook v1.5 (Drag & Drop Ebook)
+# Kéo Thả Ebook v1.6 (Drag & Drop Ebook)
 
 🇻🇳 [Tiếng Việt](README.md) · 🇬🇧 English
 
@@ -7,6 +7,8 @@ A free Windows tool that converts ebooks to **AZW3** with [Calibre](https://cali
 Why: if you copy an EPUB or Word file to a Kindle over USB, the Kindle can't open it. Kindles read AZW3, MOBI, PDF and TXT only.
 
 > The tool's on-screen messages are in Vietnamese. The steps below tell you what each one means.
+
+> 🐧 🍎 On **Linux or macOS**? See the [separate guide](README-Linux-macOS.md#english). The rest of this page is for Windows.
 
 ## 📥 Download
 
@@ -27,6 +29,8 @@ Go to **[Releases](../../releases/latest)**, download `KeoThaEbook-v….zip` und
 3. When you see **"KÉO THẢ file hoặc thư mục vào cửa sổ này"** ("drag files or folders into this window"), drag books from your PC into the window and press **Enter**. Multiple files, folders and repeated rounds all work.
    **`===> XONG: đã chép X/Y cuốn vào Kindle`** means "DONE: copied X/Y books to the Kindle".
 4. Press **Enter** on an empty line to quit, **eject** the Kindle, then unplug. Books show up in the library after a few minutes.
+
+While converting, the window shows a timer and Calibre's percentage (`Đang chuyển... 02:35 | 34%`). The percentage can sit still for a while, and large PDFs can take several minutes.
 
 **Stop midway:** press **Q**, **Esc** or **Ctrl+C**. Books already copied stay; the one in progress is not copied. Run again with the same files and finished books are skipped. Copies go through a temp file, so closing the window never leaves a broken file on the Kindle.
 
@@ -61,7 +65,7 @@ If one title exists in several formats, only the best source is converted (EPUB 
 It is a single, readable PowerShell script (`KeoThaEbook.ps1`).
 
 - **Reads** the books you drop and the Kindle's `documents` folder.
-- **Writes** AZW3 files to the Kindle's `documents`; a temp folder `%TEMP%\keothaebook-…` (cleaned up); next to the script: `KeoThaEbook.log` (error log), `calibre-path.txt` (remembered Calibre location) and the drop shortcut.
+- **Writes** AZW3 files to the Kindle's `documents`; a temp folder `%TEMP%\keothaebook-…` (cleaned up); next to the script: `KeoThaEbook.log` (book names, conversion times, errors), `calibre-path.txt` (remembered Calibre location) and the drop shortcut.
 - **Deletes** originals on the Kindle only when you pass `-RemoveOriginal`.
 - **Installs** software only if Calibre is missing **and** you type `2` (runs `winget install calibre.calibre`).
 - **Network:** sends no data anywhere, no telemetry, no ads. It only goes online when you choose `2` or `3`.

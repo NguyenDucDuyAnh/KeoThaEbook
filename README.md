@@ -1,4 +1,4 @@
-# Kéo Thả Ebook v1.5
+# Kéo Thả Ebook v1.6
 
 🇻🇳 Tiếng Việt · 🇬🇧 [English](README.en.md)
 
@@ -6,9 +6,11 @@ Chuyển sách sang **AZW3** bằng Calibre rồi chép thẳng vào máy đọc
 
 Lý do cần tool này: chép file EPUB, Word... vào Kindle qua cáp thì Kindle không mở được. Kindle chỉ đọc được AZW3, MOBI, PDF và TXT.
 
+> 🐧 🍎 Dùng **Linux hoặc macOS**? Xem [hướng dẫn riêng](README-Linux-macOS.md). Phần dưới đây dành cho Windows.
+
 ## 📥 Tải về
 
-Vào mục **[Releases](../../releases/latest)**, tải file `KeoThaEbook-v….zip` ở phần **Assets**, rồi giải nén ra một thư mục.
+Vào mục **[Releases](../../releases/latest)**, tải file `KeoThaEbook-v….zip` ở phần **Assets** (bản Linux/macOS có chữ `Linux-macOS` trong tên), rồi giải nén ra một thư mục.
 
 > Đừng bấm nút xanh **Code → Download ZIP**. Nút đó tải mã nguồn dành cho người muốn sửa code, không phải bản dành cho người dùng.
 
@@ -26,6 +28,8 @@ Vào mục **[Releases](../../releases/latest)**, tải file `KeoThaEbook-v….z
 3. Khi cửa sổ hiện dòng **"KÉO THẢ file hoặc thư mục vào cửa sổ này"**, kéo sách từ máy tính vào cửa sổ đó rồi bấm **Enter**. Có thể kéo nhiều file, cả thư mục, và kéo nhiều lượt.
    Thấy dòng **`===> XONG: đã chép X/Y cuốn vào Kindle`** là đã chép xong.
 4. Bấm **Enter** (không kéo gì) để thoát. Sau đó bấm **Eject** Kindle rồi rút cáp. Đợi vài phút, sách sẽ hiện trong thư viện.
+
+**Đang chuyển thì xem ở đâu?** Dưới tên sách có đồng hồ và phần trăm, ví dụ `Đang chuyển... 02:35 | 34%`. Phần trăm lấy từ Calibre nên hay nhảy cóc hoặc đứng yên khá lâu. PDF nặng có thể mất vài phút.
 
 **Muốn dừng giữa chừng?** Bấm **Q**, **Esc** hoặc **Ctrl+C**. Tool dừng ngay, sách đã chép vẫn còn trên Kindle, còn cuốn đang chuyển dở thì không bị chép vào. Lần sau kéo lại đúng các file đó, tool tự bỏ qua những cuốn đã có và chuyển tiếp phần còn lại. Lỡ bấm X tắt cửa sổ cũng không sao, Kindle không bị dính file hỏng.
 Cách khác: kéo thả file hoặc thư mục **lên icon** `KeoThaEbook.bat`, hoặc lên shortcut **`Kéo thả sách vào đây`** (shortcut này được tạo sau lần chạy đầu tiên).
@@ -83,7 +87,7 @@ Nếu PowerShell báo không được chạy script, dùng lệnh:
 Tool là một file script PowerShell (`KeoThaEbook.ps1`) đọc được bằng Notepad, không có gì bị giấu. Cụ thể:
 
 - **Đọc:** file sách bạn kéo vào, và thư mục `documents` trên Kindle.
-- **Ghi:** file AZW3 vào `documents` trên Kindle; thư mục tạm `%TEMP%\keothaebook-…` (tự xoá); cạnh tool có `KeoThaEbook.log` (nhật ký lỗi), `calibre-path.txt` (nhớ chỗ cài Calibre) và shortcut `Kéo thả sách vào đây`.
+- **Ghi:** file AZW3 vào `documents` trên Kindle; thư mục tạm `%TEMP%\keothaebook-…` (tự xoá); cạnh tool có `KeoThaEbook.log` (nhật ký: tên sách, thời gian chuyển, lỗi), `calibre-path.txt` (nhớ chỗ cài Calibre) và shortcut `Kéo thả sách vào đây`.
 - **Xoá:** chỉ xoá file gốc trên Kindle khi bạn chủ động dùng `-RemoveOriginal`.
 - **Cài phần mềm:** chỉ khi không tìm thấy Calibre **và** bạn gõ `2`, tool mới gọi `winget` để cài Calibre từ kho phần mềm của Microsoft.
 - **Mạng:** tool **không** gửi dữ liệu đi đâu, không có quảng cáo, không thu thập thông tin. Tool chỉ dùng mạng khi bạn gõ `2` (cài Calibre) hoặc `3` (mở trang tải Calibre).
@@ -101,6 +105,7 @@ Tool là một file script PowerShell (`KeoThaEbook.ps1`) đọc được bằng
 
 Xem đầy đủ trong [`CHANGELOG.md`](CHANGELOG.md).
 
+- **v1.6**: có đồng hồ, phần trăm và tổng thời gian khi chuyển; báo trước khi gặp PDF nặng; có thêm bản Linux và macOS.
 - **v1.5**: không tìm thấy Calibre thì không tắt ngay nữa: tool tự quét các ổ đĩa, sau đó cho kéo thả / chọn file `ebook-convert.exe` hoặc tự cài Calibre, và nhớ đường dẫn cho lần sau.
 
 ## Góp ý & báo lỗi

@@ -2,6 +2,15 @@
 
 Ghi lại các thay đổi của Kéo Thả Ebook. Bản mới nhất ở trên cùng.
 
+## [1.6] - 2026-12-25
+
+### Thêm mới
+- Bản cho Linux và macOS: `KeoThaEbook.sh`, xem `README-Linux-macOS.md`. Mới thử trên máy ảo với Kindle giả, chưa thử với Kindle thật.
+- Đồng hồ chạy từng giây và phần trăm (lấy từ Calibre) trong lúc chuyển, để biết tool không bị treo.
+- Ghi thời gian chuyển của từng cuốn và tổng thời gian cả lượt.
+- Báo trước khi gặp PDF từ 5 MB trở lên, vì loại này thường lâu.
+- `KeoThaEbook.log` ghi cả cuốn chuyển xong kèm thời gian, không chỉ ghi lỗi.
+
 ## [1.5] - 2026-12-16
 
 ### Sửa lỗi
