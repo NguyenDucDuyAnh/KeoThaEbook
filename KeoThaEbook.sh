@@ -253,7 +253,7 @@ fail_book() {   # tên, lý do, giây
 }
 
 run_batch() {   # các file/thư mục nguồn; không có = quét Kindle
-    local scan=0 wanted='' f s ext base r total=0 i=0 ok=0 began batch_began=$SECONDS name in out final partial code reason bytes took left removed=0 azw
+    local scan=0 wanted='' f s ext base total=0 i=0 ok=0 began batch_began=$SECONDS name in out final partial code reason bytes took left removed=0 azw
     local TODO=(); FAILED=(); STOP=0
     [ $# -eq 0 ] && scan=1
 
@@ -297,7 +297,7 @@ run_batch() {   # các file/thư mục nguồn; không có = quét Kindle
 
     # Lọc: loại trừ, trùng tên (giữ định dạng tốt nhất), đã có trên Kindle
     : >"$WORK/seen"; : >"$WORK/todo"
-    while IFS=$'\t' read -r r f; do
+    while IFS=$'\t' read -r _ f; do
         total=$((total + 1)); name=$(basename "$f"); base=$(file_base "$f")
         if is_excluded "$name"; then say "$C_DIM" "  - Loại trừ: $name"; continue; fi
         if grep -Fxq -e "$base" "$WORK/seen"; then say "$C_DIM" "  - Trùng tên, đã có bản tốt hơn: $name"; continue; fi

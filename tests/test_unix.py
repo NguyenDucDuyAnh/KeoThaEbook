@@ -23,6 +23,13 @@ def check(ok, msg, detail=""):
             print(detail)
 
 
+def crash(kind, err, tb):
+    sys.__excepthook__(kind, err, tb)
+    if os.environ.get("CI"):
+        print(f"::error::test_unix.py line {tb.tb_lineno}: {kind.__name__}: {err}")
+
+
+sys.excepthook = crash
 print("1. Files and version")
 src = (REPO / "KeoThaEbook.sh").read_bytes()
 check(b"\r" not in src, "KeoThaEbook.sh uses LF line endings")
@@ -169,8 +176,8 @@ for key, label in (("q", "Q"), ("\x1b", "Esc"), ("\x03", "Ctrl+C")):
 
 # Many dropped files: longer than the 1024-character terminal line limit on macOS
 many = []
-for n in range(3):
-    d = work / ("thư mục rất dài " * 12 + str(n))
+for n in range(6):
+    d = work / ("thư mục rất dài " * 8 + str(n))   # a name may be at most 255 bytes
     d.mkdir()
     p = d / f"Cuốn {n}.html"
     p.write_text(f"<h1>{n}</h1><p>Xin chào</p>", "utf-8")
@@ -179,7 +186,7 @@ line = " ".join(many) + " "
 t = Term(tool / "KeoThaEbook.command", "--kindle", kindle)
 t.expect("KÉO THẢ file")
 t.send(line + "\r")
-check(t.expect("đã chép 3/3"), f"Dropping several files at once ({len(line.encode())} bytes)")
+check(t.expect("đã chép 6/6"), f"Dropping several files at once ({len(line.encode())} bytes)")
 t.expect("KÉO THẢ file")
 t.send("\r")
 t.close()
