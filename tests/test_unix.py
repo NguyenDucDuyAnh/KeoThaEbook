@@ -17,6 +17,8 @@ def check(ok, msg, detail=""):
     print(f"  [{'PASS' if ok else 'FAIL'}] {msg}", flush=True)
     if not ok:
         failures += 1
+        if os.environ.get("CI"):   # show the reason on the GitHub results page
+            print("::error::" + (msg + "\n" + detail[-1500:]).replace("%", "%25").replace("\r", "").replace("\n", "%0A"))
         if detail:
             print(detail)
 
@@ -129,6 +131,8 @@ class Term:
         m = re.search(pattern, self.buf)
         if not m:
             print("  --- terminal ---\n" + self.buf[-2000:])
+            if os.environ.get("CI"):
+                print("::error::terminal: " + repr(self.buf[-1200:]).replace("%", "%25"))
         return m
 
     def send(self, s):
