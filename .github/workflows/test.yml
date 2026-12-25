@@ -36,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-latest, macos-15-intel]   # Mac chip Apple và chip Intel
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
