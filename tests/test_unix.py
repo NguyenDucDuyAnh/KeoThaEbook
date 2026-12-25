@@ -115,6 +115,11 @@ check(code == 1 and "LỖI" in out, "Missing Kindle: clear error")
 print("4. Interactive window (real terminal)")
 
 
+# Wait for the input prompt itself, as a person would. Anything sent before readline
+# has taken over the terminal is cut at 1024 bytes by macOS.
+PROMPT = "để thoát: "
+
+
 class Term:
     def __init__(self, *args):
         self.buf = ""
@@ -164,13 +169,13 @@ big = work / "Sách dài.md"
 big.write_text("\n\n".join(text.replace("Chapter", f"Part {n} chapter") for n in range(40)), "utf-8")
 for key, label in (("q", "Q"), ("\x1b", "Esc"), ("\x03", "Ctrl+C")):
     t = Term(tool / "KeoThaEbook.command", "--kindle", kindle)
-    check(t.expect("KÉO THẢ file"), f"[{label}] Window asks for books")
+    check(t.expect(PROMPT), f"[{label}] Window asks for books")
     t.send("'" + str(big) + "'\r")
     check(t.expect(r"Đang chuyển\.\.\. \d\d:0[1-9] \| \d+%"), f"[{label}] Live clock and percent")
     t.send(key)
     check(t.expect("ĐÃ DỪNG"), f"[{label}] stops the conversion")
     check(not (docs / "Sách dài.azw3").exists() and not list(docs.glob("*.stktmp")), f"[{label}] nothing half-copied")
-    check(t.expect("KÉO THẢ file"), f"[{label}] Window stays open")
+    check(t.expect(PROMPT), f"[{label}] Window stays open")
     t.send("\r")
     check(t.close() == 0, f"[{label}] Enter quits")
 
@@ -184,10 +189,10 @@ for n in range(6):
     many.append(str(p).replace(" ", "\\ "))
 line = " ".join(many) + " "
 t = Term(tool / "KeoThaEbook.command", "--kindle", kindle)
-t.expect("KÉO THẢ file")
+t.expect(PROMPT)
 t.send(line + "\r")
 check(t.expect("đã chép 6/6"), f"Dropping several files at once ({len(line.encode())} bytes)")
-t.expect("KÉO THẢ file")
+t.expect(PROMPT)
 t.send("\r")
 t.close()
 
