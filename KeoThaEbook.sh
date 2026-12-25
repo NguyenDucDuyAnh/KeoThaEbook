@@ -269,7 +269,7 @@ fail_book() {   # tên, lý do, giây
 # Hỏi KeoThaEbook-sach.py xem mỗi cuốn nên đi đâu, làm gì. Kết quả vào P_FILE, P_DEST, P_HOW, P_WHY.
 # Không hỏi được thì chuyển hết như v1.6.
 plan_books() {   # quét Kindle hay không
-    local opts=() n=0 k f dest how why total
+    local opts=() n=0 f dest how why total
     P_FILE=(); P_DEST=(); P_HOW=(); P_WHY=()
     total=$(wc -l <"$WORK/todo" | tr -d ' ')
     [ "$total" -gt 0 ] || return 0
@@ -287,7 +287,7 @@ plan_books() {   # quét Kindle hay không
             : >"$WORK/plan"
         fi
     fi
-    while IFS=$'\t' read -r k f <&3; do
+    while IFS=$'\t' read -r _ f <&3; do
         dest=kindle; how=azw3; why=''
         IFS=$'\t' read -r dest how why <&4 || { dest=kindle; how=azw3; why=''; }
         P_FILE[n]="$f"; P_DEST[n]="$dest"; P_HOW[n]="$how"; P_WHY[n]="$why"; n=$((n + 1))
