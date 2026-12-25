@@ -2,7 +2,9 @@
 
 Ghi lại các thay đổi của Kéo Thả Ebook. Bản mới nhất ở trên cùng.
 
-## [1.7] - chưa phát hành
+## [1.7] - 2026-12-25
+
+Các phần mới đã qua test tự động với Kindle giả, chưa thử trên Kindle thật.
 
 ### Thêm mới
 - PDF có chữ được ghép lại câu văn trước khi chuyển: bỏ số trang và đầu trang lặp lại, nối câu bị cắt khi sang trang, đọc đúng thứ tự sách hai cột, giữ bảng có kẻ khung, tách chú thích và ô trích dẫn, có bìa và mục lục. Không ghép được thì tự dùng cách cũ. Muốn dùng cách cũ: `-OldPdf` / `--old-pdf`.

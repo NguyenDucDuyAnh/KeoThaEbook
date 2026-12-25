@@ -127,7 +127,7 @@ Tool gồm hai file script đọc được bằng Notepad, không có gì bị g
 
 Xem đầy đủ trong [`CHANGELOG.md`](CHANGELOG.md).
 
-- **v1.7**: PDF chuyển ra liền câu, hết bị ngắt giữa chừng; nhận cả thư mục lẫn lộn và tự chia sách cho Kindle và KOReader; đọc được thư mục có đường dẫn rất dài.
+- **v1.7**: PDF chuyển ra liền câu hơn, ít bị ngắt giữa chừng; nhận cả thư mục lẫn lộn và tự chia sách cho Kindle và KOReader; đọc được thư mục có đường dẫn rất dài.
 - **v1.6**: có đồng hồ, phần trăm và tổng thời gian khi chuyển; báo trước khi gặp PDF nặng; có thêm bản Linux và macOS.
 - **v1.5**: không tìm thấy Calibre thì không tắt ngay nữa: tool tự quét các ổ đĩa, sau đó cho kéo thả / chọn file `ebook-convert.exe` hoặc tự cài Calibre, và nhớ đường dẫn cho lần sau.
 

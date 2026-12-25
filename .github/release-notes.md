@@ -17,11 +17,11 @@ Tải xong thì **giải nén** ra một thư mục. *(Đừng tải "Source cod
 Linux và macOS: xem [hướng dẫn riêng](https://github.com/NguyenDucDuyAnh/KeoThaEbook/blob/main/README-Linux-macOS.md).
 
 ### ✨ Mới trong v1.7
-- **PDF chuyển ra liền câu:** hết bị ngắt giữa chừng khi sang trang, hết lẫn số trang; đọc được sách hai cột, giữ bảng có kẻ khung, chú thích và ảnh
+- **PDF chuyển ra liền câu:** ít bị ngắt giữa chừng khi sang trang hơn hẳn, bỏ số trang lẫn vào chữ; đọc được sách hai cột, giữ bảng có kẻ khung, chú thích và ảnh
 - **Kéo cả thư mục lẫn lộn cũng được:** tool hiện danh sách trước, tự để riêng giấy tờ ngắn
 - **Tự chia sách** nếu Kindle có KOReader; máy bình thường thì mọi thứ vào `documents` như cũ
 
-Đang dùng bản cũ: giải nén đè lên thư mục cũ, nhớ có đủ file `KeoThaEbook-sach.py`. Bản Linux/macOS mới qua test tự động trên máy ảo, chưa thử với Kindle thật.
+Đang dùng bản cũ: giải nén đè lên thư mục cũ, nhớ có đủ file `KeoThaEbook-sach.py`. Các phần mới của v1.7 đã qua test tự động trên Windows, Linux và macOS với Kindle giả, chưa thử trên Kindle thật. Gặp lỗi thì báo giúp nhé, trong lúc chờ có thể dùng lại [v1.6](https://github.com/NguyenDucDuyAnh/KeoThaEbook/releases/tag/v1.6).
 
 ### 📋 Cần có
 - [Calibre](https://calibre-ebook.com/download) (phần mềm chuyển sách miễn phí; trên Windows chưa có thì tool cài giúp)
@@ -33,4 +33,4 @@ Linux và macOS: xem [hướng dẫn riêng](https://github.com/NguyenDucDuyAnh/
 
 ---
 
-**English:** A free tool that converts ebooks (EPUB, Word, PDF, comics and 30+ formats) to AZW3 with Calibre and copies them to a Kindle over USB. New in v1.7: PDF text is rebuilt so sentences are no longer cut at page breaks, whole mixed folders can be dropped, and books are split between the Kindle reader and KOReader when it is installed. The Linux/macOS version has been tested on virtual machines only. Download the zip for your system from Assets. Guide: [README.en.md](https://github.com/NguyenDucDuyAnh/KeoThaEbook/blob/main/README.en.md).
+**English:** A free tool that converts ebooks (EPUB, Word, PDF, comics and 30+ formats) to AZW3 with Calibre and copies them to a Kindle over USB. New in v1.7: PDF text is rebuilt so far fewer sentences are cut at page breaks, whole mixed folders can be dropped, and books are split between the Kindle reader and KOReader when it is installed. The new v1.7 features have been tested automatically with a simulated Kindle only, not yet on a physical one. Download the zip for your system from Assets. Guide: [README.en.md](https://github.com/NguyenDucDuyAnh/KeoThaEbook/blob/main/README.en.md).
