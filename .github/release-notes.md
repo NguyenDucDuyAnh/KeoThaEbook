@@ -3,8 +3,8 @@
 Tool **miễn phí**: chuyển sách (EPUB, Word, PDF, truyện tranh...) sang **AZW3** rồi chép thẳng vào máy đọc sách Kindle qua cáp USB. Không cần gửi email, không cần tài khoản Amazon.
 
 ### 📥 Tải về (mục **Assets** bên dưới)
-- **Windows 10/11:** `KeoThaEbook-v1.6.zip`
-- **Linux / macOS:** `KeoThaEbook-v1.6-Linux-macOS.zip`
+- **Windows 10/11:** `KeoThaEbook-v1.7.zip`
+- **Linux / macOS:** `KeoThaEbook-v1.7-Linux-macOS.zip`
 
 Tải xong thì **giải nén** ra một thư mục. *(Đừng tải "Source code", đó là mã nguồn dành cho người muốn sửa code.)*
 
@@ -16,11 +16,12 @@ Tải xong thì **giải nén** ra một thư mục. *(Đừng tải "Source cod
 
 Linux và macOS: xem [hướng dẫn riêng](https://github.com/NguyenDucDuyAnh/KeoThaEbook/blob/main/README-Linux-macOS.md).
 
-### ✨ Mới trong v1.6
-- **Đồng hồ và phần trăm** khi đang chuyển, nhìn là biết tool không bị treo
-- Hiện **thời gian** của từng cuốn và tổng thời gian cả lượt
-- **Báo trước** khi gặp PDF nặng
-- **Có bản Linux và macOS.** Bản này mới qua test tự động trên máy ảo, chưa thử với Kindle thật, nên rất cần ae thử và góp ý
+### ✨ Mới trong v1.7
+- **PDF chuyển ra liền câu:** hết bị ngắt giữa chừng khi sang trang, hết lẫn số trang; đọc được sách hai cột, giữ bảng có kẻ khung, chú thích và ảnh
+- **Kéo cả thư mục lẫn lộn cũng được:** tool hiện danh sách trước, tự để riêng giấy tờ ngắn
+- **Tự chia sách** nếu Kindle có KOReader; máy bình thường thì mọi thứ vào `documents` như cũ
+
+Đang dùng bản cũ: giải nén đè lên thư mục cũ, nhớ có đủ file `KeoThaEbook-sach.py`. Bản Linux/macOS mới qua test tự động trên máy ảo, chưa thử với Kindle thật.
 
 ### 📋 Cần có
 - [Calibre](https://calibre-ebook.com/download) (phần mềm chuyển sách miễn phí; trên Windows chưa có thì tool cài giúp)
@@ -32,4 +33,4 @@ Linux và macOS: xem [hướng dẫn riêng](https://github.com/NguyenDucDuyAnh/
 
 ---
 
-**English:** A free tool that converts ebooks (EPUB, Word, PDF, comics and 30+ formats) to AZW3 with Calibre and copies them to a Kindle over USB. New in v1.6: live timer and percentage, total time, a heads-up for large PDFs, and a first Linux/macOS version (tested on virtual machines only, not yet with a physical Kindle). Download the zip for your system from Assets. Guide: [README.en.md](https://github.com/NguyenDucDuyAnh/KeoThaEbook/blob/main/README.en.md).
+**English:** A free tool that converts ebooks (EPUB, Word, PDF, comics and 30+ formats) to AZW3 with Calibre and copies them to a Kindle over USB. New in v1.7: PDF text is rebuilt so sentences are no longer cut at page breaks, whole mixed folders can be dropped, and books are split between the Kindle reader and KOReader when it is installed. The Linux/macOS version has been tested on virtual machines only. Download the zip for your system from Assets. Guide: [README.en.md](https://github.com/NguyenDucDuyAnh/KeoThaEbook/blob/main/README.en.md).

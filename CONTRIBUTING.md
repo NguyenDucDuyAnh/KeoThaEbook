@@ -13,6 +13,7 @@ Mở **Issue** mới, chọn mẫu "Báo lỗi" và điền đủ thông tin: đ
    - Phải chạy được trên **Windows PowerShell 5.1** (có sẵn trong Windows), không chỉ PowerShell 7.
    - Giữ file ở dạng **UTF-8 có BOM**, xuống dòng **CRLF** (file `.gitattributes` đã lo phần xuống dòng). Thiếu BOM thì PowerShell 5.1 hiện tiếng Việt thành ký tự lỗi.
    - Thông báo cho người dùng viết bằng tiếng Việt, ngắn, dễ hiểu với người không rành máy tính.
+   - Phần xếp sách và ghép câu PDF nằm ở `KeoThaEbook-sach.py`, dùng chung cho cả ba hệ. Phải chạy được trên **Python 3.8** (Calibre 5) và chỉ dùng thư viện chuẩn.
 3. Chạy thử: `powershell -ExecutionPolicy Bypass -File tests\Test-KeoThaEbook.ps1`
    (cần cài Calibre; bài test tạo một "Kindle giả" trong thư mục tạm, không đụng tới Kindle thật).
    Bản Linux/macOS (`KeoThaEbook.sh`): phải chạy được trên **bash 3.2** của macOS, xuống dòng LF. Test: `python3 tests/test_unix.py`
@@ -29,6 +30,7 @@ By sending a pull request you agree your contribution is used under [`LICENSE.tx
 
 - **Bugs:** open an issue using the bug template; attach `KeoThaEbook.log`.
 - **Code:** must run on Windows PowerShell 5.1; keep `KeoThaEbook.ps1` as UTF-8 **with BOM** and CRLF. User-facing text is Vietnamese.
+- **Shared helper:** `KeoThaEbook-sach.py` (sorting, PDF text) runs on all systems through `calibre-debug`; Python 3.8+, standard library only.
 - **Test:** `powershell -ExecutionPolicy Bypass -File tests\Test-KeoThaEbook.ps1` (needs Calibre; uses a fake Kindle folder in %TEMP%).
 - **Release:** push a `vX.Y` tag; the release workflow creates the release and attaches both zips.
 - **Linux/macOS script:** must run on bash 3.2, LF line endings. Test: `python3 tests/test_unix.py`.

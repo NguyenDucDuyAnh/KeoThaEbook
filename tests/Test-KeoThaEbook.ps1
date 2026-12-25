@@ -88,6 +88,7 @@ if (-not $Calibre) {
     foreach ($d in $docs, (Join-Path $kindle 'system'), $books, $tool) { [void][IO.Directory]::CreateDirectory($d) }
     # Run a copy of the tool, so calibre-path.txt / log / shortcut don't land in the repo
     Copy-Item -LiteralPath $script -Destination $tool
+    Copy-Item -LiteralPath (Join-Path $repo 'KeoThaEbook-sach.py') -Destination $tool
     $toolPs1 = Join-Path $tool 'KeoThaEbook.ps1'
 
     # Varied text (so the AZW3 is comfortably larger than the 10 KB -RemoveOriginal threshold)
@@ -130,7 +131,7 @@ if (-not $Calibre) {
     Check (Test-Path -LiteralPath (Join-Path $tool 'calibre-path.txt')) 'Remembered Calibre path in calibre-path.txt'
 
     # 4b. Source folder mode, including the Vietnamese file name
-    $r = Invoke-Tool @($books, '-KindleRoot', $kindle)
+    $r = Invoke-Tool @($books, '-KindleRoot', $kindle, '-IncludeShort')
     Check ($r.Code -eq 0) "Folder mode exits 0 (got $($r.Code))"
     if ($r.Code -ne 0) { Write-Host $r.Out }
     Check (Test-Path -LiteralPath (Join-Path $docs "$viName.azw3")) 'Converted the file with a Vietnamese name'
@@ -159,6 +160,46 @@ if (-not $Calibre) {
     } else {
         Write-Host '  [SKIP] Sample AZW3 is under 10 KB; skipping the real -RemoveOriginal test.' -ForegroundColor Yellow
     }
+
+    # 4f. v1.7: a mixed folder is split between the Kindle reader and KOReader
+    $k2 = Join-Path $work 'kindle2'; $docs2 = Join-Path $k2 'documents'
+    # A folder path longer than 260 characters used to stop the tool
+    $mixed = Join-Path $work 'mixed'; $deep = $mixed
+    foreach ($n in 1..3) { $deep = Join-Path $deep (('a very long folder name ' * 4) + $n) }
+    foreach ($d in $docs2, (Join-Path $k2 'system'), (Join-Path $k2 'koreader'), $mixed) { [void][IO.Directory]::CreateDirectory($d) }
+    [IO.File]::WriteAllText((Join-Path $k2 'koreader\settings.reader.lua'), "return {`n    [`"home_dir`"] = `"/mnt/us/koreader/$viName`",`n}`n", $utf8)
+    $ko = Join-Path $k2 "koreader\$viName"
+    $sbHtml = New-Object System.Text.StringBuilder
+    $paras = foreach ($n in 1..120) {
+        ((1..(30 + ($n * 13) % 60) | ForEach-Object { $words[$rnd.Next($words.Count)] }) -join ' ') + " end of paragraph $n."
+    }
+    $paras | ForEach-Object { [void]$sbHtml.Append("<p style='text-align:justify'>$_</p>") }
+    $html = Join-Path $work 'src.html'
+    [IO.File]::WriteAllText($html, "<html><head><meta charset='utf-8'><title>T</title></head><body>$sbHtml</body></html>", $utf8)
+    & $exe $html (Join-Path $mixed 'Text book.pdf') --paper-size a5 --pdf-page-numbers | Out-Null
+    & $exe $html (Join-Path $mixed "$viName.epub") | Out-Null
+    [IO.File]::WriteAllText((Join-Path $mixed 'secret.txt'), 'short note', $utf8)
+    & cmd.exe /c "mkdir `"\\?\$deep`"" | Out-Null
+    $r = Invoke-Tool @($mixed, '-KindleRoot', $k2, '-WhatIf')
+    Check (@(Get-ChildItem -LiteralPath $docs2).Count -eq 0 -and -not (Test-Path -LiteralPath $ko)) '-WhatIf copies nothing'
+    $r = Invoke-Tool @($mixed, '-KindleRoot', $k2)
+    Check ($r.Code -eq 0) "Mixed folder exits 0 (got $($r.Code))"
+    Check (Test-Path -LiteralPath (Join-Path $docs2 'Text book.azw3')) 'Text PDF converted into documents'
+    $koEpub = Join-Path $ko "$viName.epub"
+    Check ((Test-Path -LiteralPath $koEpub) -and (Get-FileHash -LiteralPath $koEpub).Hash -eq (Get-FileHash -LiteralPath (Join-Path $mixed "$viName.epub")).Hash) 'EPUB copied unchanged into the KOReader folder'
+    Check (@(Get-ChildItem -LiteralPath $k2 -Recurse -Filter 'secret*').Count -eq 0) 'Short private note is left out'
+    if ($script:failures) { Write-Host $r.Out }
+    if (Test-Path -LiteralPath (Join-Path $docs2 'Text book.azw3')) {
+        $txt = Join-Path $work 'check.txt'
+        & $exe (Join-Path $docs2 'Text book.azw3') $txt --max-line-length 0 | Out-Null
+        $got = @([IO.File]::ReadAllLines($txt, $utf8) | ForEach-Object { $_.Trim() })
+        $good = @($paras | Where-Object { $got -contains $_ }).Count
+        Check ($good -ge 114) "PDF paragraphs survive page breaks ($good/120)"
+    }
+    $r = Invoke-Tool @($mixed, '-KindleRoot', $k2, '-NoSplit', '-RemoveOriginal')
+    Check (Test-Path -LiteralPath (Join-Path $docs2 'Text book.azw3')) '-RemoveOriginal never deletes AZW3 files'
+    $r = Invoke-Tool @($mixed, '-KindleRoot', $k2, '-NoSplit', '-Force')
+    Check (Test-Path -LiteralPath (Join-Path $docs2 "$viName.azw3")) '-NoSplit puts everything into documents'
 
     # 4e. Missing Kindle gives a clear error and a non-zero exit code
     $r = Invoke-Tool @('-KindleRoot', (Join-Path $work 'no-such-kindle'))

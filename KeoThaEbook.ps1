@@ -1,6 +1,6 @@
 ﻿<#
 .SYNOPSIS
-  Kéo Thả Ebook v1.6: chuyển sách (EPUB, Word, PDF, truyện tranh...) sang AZW3 bằng Calibre
+  Kéo Thả Ebook v1.7: chuyển sách (EPUB, Word, PDF, truyện tranh...) sang AZW3 bằng Calibre
   rồi chép vào Kindle qua cáp USB.
 
 .DESCRIPTION
@@ -15,19 +15,22 @@
     3. Bỏ qua file khớp -Exclude và file đã có bản AZW3 trên Kindle.
        Nếu cùng một tên sách có nhiều định dạng, chỉ chuyển bản tốt nhất
        (EPUB > DOCX > ... > PDF).
-    4. Chuyển sang AZW3 bằng ebook-convert của Calibre.
-       File .doc (Word cũ) được chuyển sang .docx bằng Microsoft Word trước (nếu máy có Word).
-    5. Chép AZW3 vào <Kindle>\documents.
+    4. Xem từng cuốn nên chép thẳng hay chuyển sang AZW3 (KeoThaEbook-sach.py, chạy bằng Calibre):
+       AZW3/MOBI và PDF scan chép nguyên file; PDF có chữ được ghép lại câu văn rồi mới chuyển.
+       Kindle có cài KOReader thì EPUB, PDF scan... được chép vào thư mục sách của KOReader;
+       máy không có KOReader thì mọi thứ vào documents như thường. Tool tự nhận, không phải chọn.
+       Còn lại chuyển bằng ebook-convert. File .doc (Word cũ) được chuyển sang .docx bằng Microsoft Word trước (nếu máy có Word).
+    5. Chép vào Kindle.
     6. (Tuỳ chọn -RemoveOriginal) Xoá file gốc trên Kindle nếu đã có bản AZW3 hợp lệ (> 10 KB).
        Kindle không có thùng rác: xoá là mất hẳn. Nên chạy thử với -WhatIf trước.
 
   Định dạng hỗ trợ (mọi thứ Calibre đọc được):
-    epub, docx, doc, odt, rtf, fb2, fbz, html, htm, xhtml, htmlz, txt, txtz, md, markdown,
+    azw3, epub, docx, doc, odt, rtf, fb2, fbz, html, htm, xhtml, htmlz, txt, txtz, md, markdown,
     pdf, mobi, prc, azw, azw4, pdb, pml, rb, lit, lrf, chm, snb, tcr, djvu,
     cbz, cbr, cb7, cbc
 
   Khi quét trên Kindle (không truyền nguồn), mặc định bỏ qua những định dạng Kindle
-  đã tự đọc được (pdf, txt, mobi, prc, azw, azw4) để không chuyển thừa.
+  đã tự đọc được (azw3, pdf, txt, mobi, prc, azw, azw4) để không chuyển thừa.
   Muốn chuyển cả những loại đó thì dùng -Formats.
 
 .EXAMPLE
@@ -79,12 +82,21 @@ param(
     [Alias('RemoveEpub')]
     [switch]$RemoveOriginal,
 
+    # Không chia sách: chép hết vào documents kể cả khi Kindle có KOReader.
+    [switch]$NoSplit,
+
+    # Thả thư mục: chép cả tài liệu ngắn (mặc định bỏ qua vì thường là giấy tờ, ghi chú).
+    [switch]$IncludeShort,
+
+    # Chuyển PDF theo cách của v1.6, không ghép lại câu văn.
+    [switch]$OldPdf,
+
     # Dừng lại chờ Enter trước khi đóng cửa sổ (shortcut kéo thả dùng cái này).
     [switch]$Pause
 )
 
 $ErrorActionPreference = 'Stop'
-$Version = '1.6'
+$Version = '1.7'
 
 function Exit-Tool([int]$code) {
     if ($Pause) { Write-Host ''; [void](Read-Host 'Nhấn Enter để đóng') }
@@ -157,14 +169,14 @@ public static class StkShellLink {
 
 # Thứ tự ưu tiên: định dạng đứng trước cho chất lượng AZW3 tốt hơn.
 $AllFormats = @(
-    'epub', 'docx', 'odt', 'doc', 'fb2', 'fbz', 'htmlz', 'html', 'htm', 'xhtml', 'rtf',
+    'azw3', 'epub', 'docx', 'odt', 'doc', 'fb2', 'fbz', 'htmlz', 'html', 'htm', 'xhtml', 'rtf',
     'mobi', 'azw', 'prc', 'azw4', 'lit', 'lrf', 'pdb', 'pml', 'rb', 'snb', 'tcr', 'chm',
     'md', 'markdown', 'txtz', 'txt',
     'cbz', 'cbr', 'cb7', 'cbc',
     'djvu', 'pdf'
 )
 # Kindle đọc trực tiếp những loại này khi chép qua cáp.
-$KindleNative = @('pdf', 'txt', 'mobi', 'prc', 'azw', 'azw4')
+$KindleNative = @('azw3', 'pdf', 'txt', 'mobi', 'prc', 'azw', 'azw4')
 
 function Find-KindleRoot {
     foreach ($d in Get-PSDrive -PSProvider FileSystem) {
@@ -175,6 +187,19 @@ function Find-KindleRoot {
         }
     }
     return $null
+}
+
+# Thư mục sách của KOReader (theo cài đặt trên máy). Không có KOReader thì trả về $null.
+function Find-KoreaderDir([string]$root) {
+    $ko = Join-Path $root 'koreader'
+    if (-not (Test-Path -LiteralPath $ko -PathType Container)) { return $null }
+    try {
+        $lua = [IO.File]::ReadAllText((Join-Path $ko 'settings.reader.lua'))
+        if ($lua -match '(?m)^\s*\["home_dir"\]\s*=\s*"/mnt/us/([^"]+)"') {
+            return Join-Path $root ($Matches[1].Trim('/') -replace '/', '\')
+        }
+    } catch { }
+    return Join-Path $ko 'books'
 }
 
 # Đường dẫn Calibre tìm được sẽ lưu ở đây để lần sau khỏi tìm lại.
@@ -359,6 +384,18 @@ function Find-Calibre {
     return $null
 }
 
+# Mọi file trong thư mục, kể cả đường dẫn dài hơn 260 ký tự (Windows cần tiền tố \\?\ mới đọc được).
+# File nào đường dẫn ngắn thì trả về dạng bình thường.
+function Get-FilesIn([string]$dir) {
+    $full = (Get-Item -LiteralPath $dir).FullName
+    $long = if ($full.StartsWith('\\')) { $full } else { '\\?\' + $full }
+    try { $all = @(Get-ChildItem -LiteralPath $long -Recurse -File -ErrorAction SilentlyContinue) } catch { $all = @() }
+    if (-not $all.Count) { $all = @(Get-ChildItem -LiteralPath $full -Recurse -File -ErrorAction SilentlyContinue) }
+    foreach ($x in $all) {
+        if ($x.FullName.StartsWith('\\?\') -and $x.FullName.Length -lt 250) { New-Object IO.FileInfo ($x.FullName.Substring(4)) } else { $x }
+    }
+}
+
 function Test-Excluded([string]$name, [string[]]$patterns) {
     foreach ($p in $patterns) { if ($name -like $p) { return $true } }
     return $false
@@ -401,7 +438,17 @@ if (-not $KindleRoot) { throw 'Không tìm thấy Kindle. Cắm cáp, mở khoá
 $docs = Join-Path $KindleRoot 'documents'
 if (-not (Test-Path -LiteralPath $docs)) { throw "Không có thư mục '$docs'." }
 Write-Host "Kindle:  $KindleRoot"
-Get-ChildItem -LiteralPath $docs -Recurse -File -Filter *.stktmp -ErrorAction SilentlyContinue |
+$koDir = if ($NoSplit) { $null } else { Find-KoreaderDir $KindleRoot }
+if ($koDir) { Write-Host "KOReader: $koDir" }
+$helper = Join-Path $PSScriptRoot 'KeoThaEbook-sach.py'
+$calibreDebug = Join-Path (Split-Path $Calibre) 'calibre-debug.exe'
+$hasHelper = (Test-Path -LiteralPath $helper) -and (Test-Path -LiteralPath $calibreDebug)
+if (-not $hasHelper) {
+    Write-Warning 'Thiếu file KeoThaEbook-sach.py cạnh tool (hoặc calibre-debug.exe): vẫn chuyển được, nhưng PDF dàn trang kém hơn và không tự chia sách.'
+    $koDir = $null
+}
+@($docs, $koDir) | Where-Object { $_ -and (Test-Path -LiteralPath $_) } |
+    ForEach-Object { Get-ChildItem -LiteralPath $_ -Recurse -File -Filter *.stktmp -ErrorAction SilentlyContinue } |
     Remove-Item -Force -ErrorAction SilentlyContinue -WhatIf:$false
 Get-ChildItem -LiteralPath $env:TEMP -Directory -Filter 'keothaebook-*' -ErrorAction SilentlyContinue |
     Where-Object { $_.LastWriteTime -lt (Get-Date).AddHours(-3) } |
@@ -456,10 +503,11 @@ function Write-ToolLog([string[]]$lines) {
     try { Add-Content -LiteralPath $logFile -Encoding UTF8 -Value $lines -WhatIf:$false } catch { }
 }
 
-# Chạy Calibre ở nền, vừa chạy vừa hiện đồng hồ, phần trăm và canh phím dừng. Bấm dừng thì tắt luôn Calibre.
-function Invoke-Calibre([string]$in, [string]$out, [string[]]$extra, [string]$logBase, [Diagnostics.Stopwatch]$clock) {
-    $argLine = (@($in, $out, '--output-profile', $OutputProfile) + $extra | ForEach-Object { '"' + $_ + '"' }) -join ' '
-    $proc = Start-Process -FilePath $Calibre -ArgumentList $argLine -NoNewWindow -PassThru `
+# Chạy một chương trình của Calibre ở nền, vừa chạy vừa hiện đồng hồ, phần trăm và canh phím dừng.
+# Bấm dừng thì tắt luôn chương trình đó.
+function Invoke-Background([string]$exe, [string[]]$arguments, [string]$logBase, [Diagnostics.Stopwatch]$clock, [string]$label) {
+    $argLine = ($arguments | ForEach-Object { '"' + $_ + '"' }) -join ' '
+    $proc = Start-Process -FilePath $exe -ArgumentList $argLine -NoNewWindow -PassThru `
         -RedirectStandardOutput "$logBase.out" -RedirectStandardError "$logBase.err"
     [void]$proc.Handle   # PowerShell 5.1 cần giữ handle thì mới đọc được ExitCode
     $reader = $null; $tail = ''; $percent = -1
@@ -486,7 +534,7 @@ function Invoke-Calibre([string]$in, [string]$out, [string[]]$extra, [string]$lo
                 }
                 $tail = $tail.Substring($tail.LastIndexOf("`n") + 1)   # giữ lại dòng đang ghi dở
             } catch { }   # không đọc được % thì vẫn còn đồng hồ
-            $status = '  Đang chuyển... ' + (Format-Clock $clock.Elapsed)
+            $status = "  $label... " + (Format-Clock $clock.Elapsed)
             if ($percent -ge 0) { $status += " | $percent%" }
             Write-Status $status
         }
@@ -496,6 +544,41 @@ function Invoke-Calibre([string]$in, [string]$out, [string[]]$extra, [string]$lo
     }
     $log = ((Get-Content -LiteralPath "$logBase.out", "$logBase.err" -ErrorAction SilentlyContinue) | Out-String)
     return @{ Stopped = $false; Code = $proc.ExitCode; Log = $log }
+}
+
+# Hỏi KeoThaEbook-sach.py xem mỗi cuốn nên đi đâu, làm gì. Không hỏi được thì chuyển hết như v1.6.
+function Get-BookPlan([IO.FileInfo[]]$files, $fromFolder, [bool]$scan, [string]$work) {
+    $plan = @($files | ForEach-Object { [pscustomobject]@{ File = $_; Dest = 'kindle'; How = 'azw3'; Why = '' } })
+    if (-not $hasHelper -or -not $plan.Count) { return , $plan }
+    $list = Join-Path $work 'danh-sach.txt'; $result = Join-Path $work 'ket-qua.txt'
+    $lines = $files | ForEach-Object { $(if ($fromFolder.ContainsKey($_.FullName)) { 'D' } else { 'F' }) + "`t" + $_.FullName }
+    [IO.File]::WriteAllLines($list, [string[]]@($lines), (New-Object Text.UTF8Encoding($false)))
+    $a = @('-e', $helper, '--', 'xep', $list, $result)
+    if ($koDir) { $a += '--koreader' }
+    if ($scan) { $a += '--quet' }
+    if ($IncludeShort) { $a += '--ca-ngan' }
+    if ($OldPdf) { $a += '--pdf-cu' }
+    $r = Invoke-Background $calibreDebug $a (Join-Path $work 'xep') ([Diagnostics.Stopwatch]::StartNew()) 'Đang xem từng cuốn'
+    if ($r.Stopped) { return $null }
+    $rows = @(); if (Test-Path -LiteralPath $result) { $rows = [IO.File]::ReadAllLines($result) }
+    if ($r.Code -ne 0 -or $rows.Count -ne $plan.Count) {
+        Write-ToolLog "===== $(Get-Date -Format s) | xếp sách lỗi | exit $($r.Code)", $r.Log
+        Write-Warning 'Không xem trước được sách, sẽ chuyển hết sang AZW3 như bình thường.'
+        return , $plan
+    }
+    for ($n = 0; $n -lt $rows.Count; $n++) {
+        $c = $rows[$n].Split("`t"); $plan[$n].Dest = $c[0]; $plan[$n].How = $c[1]; $plan[$n].Why = $c[2]
+    }
+    return , $plan
+}
+
+function Show-Group([string]$title, $items, [string]$color, [int]$max = 12) {
+    if (-not $items.Count) { return }
+    Write-Host "$title $($items.Count) cuốn" -ForegroundColor $color
+    foreach ($x in ($items | Select-Object -First $max)) {
+        Write-Host ('  - ' + $x.File.Name + $(if ($x.Why) { "  ($($x.Why))" })) -ForegroundColor DarkGray
+    }
+    if ($items.Count -gt $max) { Write-Host "  ... và $($items.Count - $max) cuốn nữa" -ForegroundColor DarkGray }
 }
 
 function Split-DroppedPaths([string]$line) {
@@ -530,18 +613,32 @@ function Invoke-Batch([string[]]$src) {
     $existing = @{}
     Get-ChildItem -LiteralPath $docs -Recurse -File -Filter *.azw3 |
         ForEach-Object { $existing[$_.BaseName.ToLowerInvariant()] = $true }
+    # Sách đã chép nguyên file: so cả đuôi file. Sách đã nằm bên KOReader cũng tính là có rồi.
+    $existingFile = @{}
+    if (-not $scanKindle) {
+        Get-ChildItem -LiteralPath $docs -Recurse -File | ForEach-Object { $existingFile[$_.Name.ToLowerInvariant()] = $true }
+        if ($koDir -and (Test-Path -LiteralPath $koDir)) {
+            Get-ChildItem -LiteralPath $koDir -Recurse -File | ForEach-Object {
+                $existingFile[$_.Name.ToLowerInvariant()] = $true
+                if ('epub', 'azw3', 'azw', 'mobi' -contains (Get-Ext $_)) { $existing[$_.BaseName.ToLowerInvariant()] = $true }
+            }
+        }
+    }
 
     # --- 2. Gom file ---
     if ($scanKindle) {
         Write-Host 'Đang quét file trên Kindle mà Kindle không đọc được...'
         $src = @($docs)
     }
+    $fromFolder = @{}   # file lấy từ thư mục (không phải thả lẻ): được lọc bớt giấy tờ
     $found = foreach ($s in $src) {
         $exists = $false; try { $exists = Test-Path -LiteralPath $s } catch { }
         if (-not $exists) { Write-Warning "Bỏ qua, không tìm thấy: $s"; continue }
         $item = Get-Item -LiteralPath $s
         if ($item.PSIsContainer) {
-            Get-ChildItem -LiteralPath $s -Recurse -File | Where-Object { $wanted -contains (Get-Ext $_) }
+            $inside = @(Get-FilesIn $s | Where-Object { $wanted -contains (Get-Ext $_) })
+            if (-not $scanKindle) { $inside | ForEach-Object { $fromFolder[$_.FullName] = $true } }
+            $inside
         } elseif ($wanted -contains (Get-Ext $item)) { $item }
         else { Write-Warning "Bỏ qua, định dạng không hỗ trợ: $($item.Name)" }
     }
@@ -556,7 +653,7 @@ function Invoke-Batch([string[]]$src) {
         if (-not $files.Count) { continue }
         $best = $files | Sort-Object { $AllFormats.IndexOf((Get-Ext $_)) } | Select-Object -First 1
         foreach ($o in $files) { if ($o -ne $best) { Write-Host "  - Trùng tên, dùng bản $(Get-Ext $best): $($o.Name)" -ForegroundColor DarkGray } }
-        if (-not $Force -and $existing.ContainsKey($grp.Name)) {
+        if (-not $Force -and ($existing.ContainsKey($grp.Name) -or $existingFile.ContainsKey($best.Name.ToLowerInvariant()))) {
             Write-Host "  - Đã có trên Kindle, bỏ qua: $($best.Name)" -ForegroundColor DarkGray; continue
         }
         $todo += $best
@@ -564,47 +661,100 @@ function Invoke-Batch([string[]]$src) {
     if ($scanKindle -and $todo.Count -eq 0) {
         Write-Host 'Trên Kindle không có file nào cần chuyển.' -ForegroundColor Cyan
     } else {
-        Write-Host "Tìm thấy $($found.Count) file, cần chuyển $($todo.Count)." -ForegroundColor Cyan
+        Write-Host "Tìm thấy $($found.Count) file, cần chép $($todo.Count)." -ForegroundColor Cyan
     }
 
-    # --- 4 & 5. Chuyển đổi và chép ---
     $work = Join-Path $env:TEMP ('keothaebook-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
     [void][System.IO.Directory]::CreateDirectory($work)
-    $ok = 0; $failed = @(); $i = 0; $stopped = $false
+
+    # --- 4. Xếp sách: cuốn nào chép thẳng, cuốn nào chuyển, để ở đâu ---
+    $plan = @(); $short = @()
+    if ($todo.Count) {
+        $plan = Get-BookPlan $todo $fromFolder $scanKindle $work
+        if ($null -eq $plan) {
+            Remove-Item -LiteralPath $work -Recurse -Force -ErrorAction SilentlyContinue -WhatIf:$false
+            Write-Host '===> ĐÃ DỪNG, chưa chép gì.' -ForegroundColor Yellow; return 0
+        }
+        $short = @($plan | Where-Object { $_.Dest -eq 'ngan' })
+        foreach ($x in @($plan | Where-Object { $_.Dest -eq 'bo' })) {
+            Write-Host "  - Bỏ qua: $($x.File.Name): $($x.Why)" -ForegroundColor Yellow
+            Write-ToolLog "$(Get-Date -Format s) | BỎ QUA | $($x.File.Name) | $($x.Why)"
+        }
+        $plan = @($plan | Where-Object { 'kindle', 'koreader' -contains $_.Dest })
+        if ($koDir -or $fromFolder.Count) {
+            Write-Host ''
+            Show-Group 'Đọc bằng Kindle (documents):' @($plan | Where-Object { $_.Dest -eq 'kindle' }) 'Cyan'
+            Show-Group "Đọc bằng KOReader ($(if ($koDir) { Split-Path $koDir -Leaf })):" @($plan | Where-Object { $_.Dest -eq 'koreader' }) 'Cyan'
+            Show-Group 'Không chép vì ngắn, giống giấy tờ hơn là sách:' $short 'Yellow' 6
+        }
+        if ($fromFolder.Count -and $Pause -and -not $WhatIfPreference -and ($plan.Count + $short.Count)) {
+            $ask = 'Bấm Enter để bắt đầu' + $(if ($short.Count) { ', gõ T để chép cả tài liệu ngắn' }) + ', gõ K để thôi'
+            $answer = (Read-Host $ask).Trim()
+            if ($answer -eq 'k') { $plan = @(); $short = @() }
+            elseif ($answer -eq 't') {
+                foreach ($x in $short) { $x.Dest = 'kindle' }
+                $plan = @($plan) + $short; $short = @()
+            }
+        } elseif ($short.Count) { Write-Host '(Muốn chép cả tài liệu ngắn thì thêm -IncludeShort.)' -ForegroundColor DarkGray }
+    }
+
+    # --- 5. Chuyển đổi và chép ---
+    $ok = 0; $toKo = 0; $failed = @(); $i = 0; $stopped = $false
     $batchClock = [Diagnostics.Stopwatch]::StartNew()
-    if ($todo.Count -gt 0) { Write-Host '(Muốn dừng giữa chừng: bấm Q, Esc hoặc Ctrl+C)' -ForegroundColor DarkGray }
+    if ($plan.Count -gt 0) { Write-Host '(Muốn dừng giữa chừng: bấm Q, Esc hoặc Ctrl+C)' -ForegroundColor DarkGray }
     # Ctrl+C thành phím bình thường để dừng gọn gàng thay vì tắt ngang cả cửa sổ
     $oldCtrlC = $null
     try { if (-not [Console]::IsInputRedirected) { $oldCtrlC = [Console]::TreatControlCAsInput; [Console]::TreatControlCAsInput = $true } } catch { }
     try {
-        foreach ($f in $todo) {
+        foreach ($book in $plan) {
+            $f = $book.File
             if (Test-StopKey) { $stopped = $true; break }
             $i++
             $ext = Get-Ext $f
             $out = Join-Path $work ($f.BaseName + '.azw3')
-            Write-Host ("[{0}/{1}] {2}" -f $i, $todo.Count, $f.Name)
-            if (-not $PSCmdlet.ShouldProcess($f.Name, 'Chuyển sang AZW3 và chép vào Kindle')) { continue }
+            Write-Host ("[{0}/{1}] {2}" -f $i, $plan.Count, $f.Name)
+            if (-not $PSCmdlet.ShouldProcess($f.Name, $(if ($book.How -eq 'chep') { 'Chép nguyên file vào Kindle' } else { 'Chuyển sang AZW3 và chép vào Kindle' }))) { continue }
             $clock = [Diagnostics.Stopwatch]::StartNew()
-            if ($ext -eq 'pdf' -and $f.Length -ge $BigPdfBytes) {
+            if ($ext -eq 'pdf' -and $book.How -ne 'chep' -and $f.Length -ge $BigPdfBytes) {
                 Write-Host ('  PDF nặng ({0:N1} MB): có thể mất vài phút, % có lúc đứng yên khá lâu. Cứ để chạy nhé.' -f ($f.Length / 1MB)) -ForegroundColor Yellow
             }
             try {
-                $in = $f.FullName
-                if ($ext -eq 'doc') {
-                    $in = Join-Path $work ($f.BaseName + '.docx')
-                    Convert-DocToDocx $f.FullName $in
+                $in = $f.FullName; $leaf = $f.BaseName + '.azw3'; $extra = @()
+                if ($book.How -eq 'chep') { $out = $f.FullName; $leaf = $f.Name }
+                elseif ($in.Length -ge 250) {   # đường dẫn quá dài: Calibre và Word cần bản sao tên ngắn
+                    $in = Join-Path $work "nguon-$i.$ext"; Copy-Item -LiteralPath $f.FullName -Destination $in -WhatIf:$false
                 }
-                $extra = @()
-                if ($ext -eq 'pdf') { $extra = @('--enable-heuristics') }
-                $r = Invoke-Calibre $in $out $extra (Join-Path $work "calibre-$i") $clock
-                if ($r.Stopped) { $stopped = $true; Write-Host '  Đã dừng, cuốn này chưa được chép.' -ForegroundColor Yellow; break }
-                if ($r.Code -ne 0 -or -not (Test-Path -LiteralPath $out)) {
-                    Write-ToolLog "===== $(Get-Date -Format s) | $($f.FullName) | exit $($r.Code)", $r.Log
-                    if ($r.Log -match 'DRM') { throw 'Sách có DRM (khoá bản quyền của cửa hàng): tool không hỗ trợ, bỏ qua.' }
-                    throw "Calibre lỗi (exit $($r.Code)), xem KeoThaEbook.log"
+                if ($ext -eq 'doc' -and $book.How -ne 'chep') {
+                    $source = $in; $in = Join-Path $work ($f.BaseName + '.docx')
+                    Convert-DocToDocx $source $in
+                } elseif ($book.How -eq 'pdf') {
+                    # PDF có chữ: ghép lại câu văn, bỏ số trang... rồi mới đưa cho Calibre
+                    $pdfDir = Join-Path $work "pdf-$i"; [void][IO.Directory]::CreateDirectory($pdfDir)
+                    $r = Invoke-Background $calibreDebug @('-e', $helper, '--', 'pdf', $in, $pdfDir, $f.BaseName) (Join-Path $work "ghep-$i") $clock 'Đang ghép lại câu văn'
+                    if ($r.Stopped) { $stopped = $true; Write-Host '  Đã dừng, cuốn này chưa được chép.' -ForegroundColor Yellow; break }
+                    $html = Join-Path $pdfDir 'sach.html'; $cover = Join-Path $pdfDir 'bia.jpg'
+                    if ($r.Code -eq 0 -and (Test-Path -LiteralPath $html)) {
+                        $in = $html; $extra = @('--chapter', '//h:h2', '--level1-toc', '//h:h2', '--level2-toc', '//h:h3')
+                        if (Test-Path -LiteralPath $cover) { $extra += @('--cover', $cover) }
+                    } else {
+                        Write-Host '  PDF này không ghép lại câu được, dùng cách chuyển thường.' -ForegroundColor DarkGray
+                        Write-ToolLog "===== $(Get-Date -Format s) | ghép PDF lỗi | $($f.FullName) | exit $($r.Code)", $r.Log
+                    }
+                }
+                if ($ext -eq 'pdf' -and -not $extra.Count) { $extra = @('--enable-heuristics') }
+                if ($book.How -ne 'chep') {
+                    $r = Invoke-Background $Calibre (@($in, $out, '--output-profile', $OutputProfile) + $extra) (Join-Path $work "calibre-$i") $clock 'Đang chuyển'
+                    if ($r.Stopped) { $stopped = $true; Write-Host '  Đã dừng, cuốn này chưa được chép.' -ForegroundColor Yellow; break }
+                    if ($r.Code -ne 0 -or -not (Test-Path -LiteralPath $out)) {
+                        Write-ToolLog "===== $(Get-Date -Format s) | $($f.FullName) | exit $($r.Code)", $r.Log
+                        if ($r.Log -match 'DRM') { throw 'Sách có DRM (khoá bản quyền của cửa hàng): tool không hỗ trợ, bỏ qua.' }
+                        throw "Calibre lỗi (exit $($r.Code)), xem KeoThaEbook.log"
+                    }
                 }
                 # Chép ra tên tạm rồi mới đổi tên, để nếu bị tắt ngang thì Kindle không giữ file dở dang
-                $final = Join-Path $docs ($f.BaseName + '.azw3')
+                $destDir = if ($book.Dest -eq 'koreader') { $koDir } else { $docs }
+                [void][IO.Directory]::CreateDirectory($destDir)
+                $final = Join-Path $destDir $leaf
                 $partial = "$final.stktmp"
                 Write-Status '  Đang chép vào Kindle...'
                 try {
@@ -612,6 +762,7 @@ function Invoke-Batch([string[]]$src) {
                     Move-Item -LiteralPath $partial -Destination $final -Force
                 } finally { Write-Status '' }
                 $existing[$f.BaseName.ToLowerInvariant()] = $true
+                if ($book.Dest -eq 'koreader') { $toKo++ }
                 $ok++; $script:okTotal++
                 $took = Format-Duration $clock.Elapsed
                 Write-Host "  XONG ($took)" -ForegroundColor Green
@@ -635,7 +786,7 @@ function Invoke-Batch([string[]]$src) {
     # --- 6. Xoá file gốc trùng trên Kindle (tuỳ chọn) ---
     $removed = 0
     if ($RemoveOriginal -and -not $stopped) {
-        $candidates = Get-ChildItem -LiteralPath $docs -Recurse -File | Where-Object { $wanted -contains (Get-Ext $_) }
+        $candidates = Get-ChildItem -LiteralPath $docs -Recurse -File | Where-Object { (Get-Ext $_) -ne 'azw3' -and $wanted -contains (Get-Ext $_) }
         foreach ($e in $candidates) {
             $azw = Join-Path $e.DirectoryName ($e.BaseName + '.azw3')
             if (-not (Test-Path -LiteralPath $azw)) { $azw = Join-Path $docs ($e.BaseName + '.azw3') }
@@ -652,14 +803,14 @@ function Invoke-Batch([string[]]$src) {
     $total = Format-Duration $batchClock.Elapsed
     Write-Host ''
     if ($stopped) {
-        $left = $todo.Count - $ok - $failed.Count
+        $left = $plan.Count - $ok - $failed.Count
         Write-Host ("===> ĐÃ DỪNG: đã chép {0} cuốn, còn {1} cuốn chưa chép." -f $ok, $left) -ForegroundColor Yellow
         Write-Host "     Tổng thời gian: $total" -ForegroundColor Yellow
         Write-ToolLog "$(Get-Date -Format s) | ĐÃ DỪNG | đã chép $ok, còn $left | $total"
         Write-Host '     Lần sau kéo lại đúng các file đó, tool sẽ tự bỏ qua những cuốn đã chép.' -ForegroundColor DarkGray
-    } elseif ($todo.Count -gt 0) {
+    } elseif ($plan.Count -gt 0) {
         $color = if ($failed.Count) { 'Yellow' } else { 'Green' }
-        Write-Host ("===> XONG: đã chép {0}/{1} cuốn vào Kindle." -f $ok, $todo.Count) -ForegroundColor $color
+        Write-Host ("===> XONG: đã chép {0}/{1} cuốn vào Kindle." -f $ok, $plan.Count) -ForegroundColor $color
         Write-Host "     Tổng thời gian: $total" -ForegroundColor $color
     }
     if ($RemoveOriginal) { Write-Host "Đã xoá file gốc trùng: $removed" }
@@ -668,6 +819,7 @@ function Invoke-Batch([string[]]$src) {
         $failed | ForEach-Object { Write-Host "  - $_" -ForegroundColor Red }
     }
     if ($ok -gt 0) { Write-Host 'Nhớ Eject Kindle trước khi rút cáp; sách sẽ hiện trong thư viện sau vài phút.' -ForegroundColor Yellow }
+    if ($toKo -gt 0) { Write-Host "$toKo cuốn nằm bên KOReader: mở KOReader, vào thư mục $(Split-Path $koDir -Leaf)." -ForegroundColor Yellow }
     return $failed.Count
 }
 

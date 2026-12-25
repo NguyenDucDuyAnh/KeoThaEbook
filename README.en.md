@@ -1,4 +1,4 @@
-# Kéo Thả Ebook v1.6 (Drag & Drop Ebook)
+# Kéo Thả Ebook v1.7 (Drag & Drop Ebook)
 
 🇻🇳 [Tiếng Việt](README.md) · 🇬🇧 English
 
@@ -32,15 +32,23 @@ Go to **[Releases](../../releases/latest)**, download `KeoThaEbook-v….zip` und
 
 While converting, the window shows a timer and Calibre's percentage (`Đang chuyển... 02:35 | 34%`). The percentage can sit still for a while, and large PDFs can take several minutes.
 
+**Dropping a whole messy folder** is fine: the tool lists where each book will go and waits for **Enter** (`K` cancels). Text files under about 8,000 words and text PDFs under 16 pages are treated as paperwork and left out; type `T` to include them. Files you drop one by one are always copied.
+
 **Stop midway:** press **Q**, **Esc** or **Ctrl+C**. Books already copied stay; the one in progress is not copied. Run again with the same files and finished books are skipped. Copies go through a temp file, so closing the window never leaves a broken file on the Kindle.
 
 You can also drop files onto the `Kéo thả sách vào đây` ("drop books here") shortcut, created on first run. Prefer it over dropping many files onto the `.bat`, because cmd.exe has an ~8000-character limit and closes silently when it's exceeded.
+
+## Where books go
+
+Detected automatically. Without KOReader everything goes to `documents`. If the Kindle has KOReader installed, EPUBs and PDFs that can't be converted well (scans, copy-protected, legacy Vietnamese fonts) are copied unchanged into KOReader's book folder; everything else goes to `documents`. AZW3/MOBI files are copied as they are. Use `-NoSplit` to always use `documents`.
+
+PDFs with real text are rebuilt before conversion: page numbers are dropped, sentences split by page breaks are joined, two-column pages are read in order, and ruled tables, footnotes and pictures are kept. Use `-OldPdf` for the previous behaviour.
 
 ## Supported formats
 
 | Group | Formats |
 |---|---|
-| Ebooks | epub, fb2, fbz, mobi, azw, azw4, prc, pdb, lit, lrf, rb, snb, tcr, pml |
+| Ebooks | epub, azw3, fb2, fbz, mobi, azw, azw4, prc, pdb, lit, lrf, rb, snb, tcr, pml |
 | Documents | docx, doc, odt, rtf, txt, txtz, md, html, htm, xhtml, htmlz, chm |
 | Comics | cbz, cbr, cb7, cbc |
 | Other | pdf, djvu |
@@ -55,6 +63,7 @@ If one title exists in several formats, only the best source is converted (EPUB 
 .\KeoThaEbook.ps1 'D:\Books' -Formats epub,docx       # only these formats
 .\KeoThaEbook.ps1 -RemoveOriginal -WhatIf             # preview deleting originals that now have an AZW3
 .\KeoThaEbook.ps1 'D:\Books' -Force -OutputProfile kindle_oasis
+.\KeoThaEbook.ps1 'D:\Books' -IncludeShort -NoSplit    # include short files, ignore KOReader
 .\KeoThaEbook.ps1 -KindleRoot F:\ -Calibre 'E:\Apps\Calibre'
 ```
 
@@ -62,10 +71,10 @@ If one title exists in several formats, only the best source is converted (EPUB 
 
 ## 🔒 What the tool does on your PC
 
-It is a single, readable PowerShell script (`KeoThaEbook.ps1`).
+It is two readable scripts that must stay side by side: `KeoThaEbook.ps1` (PowerShell) and `KeoThaEbook-sach.py` (sorts books and rebuilds PDF text, run by Calibre's own Python).
 
-- **Reads** the books you drop and the Kindle's `documents` folder.
-- **Writes** AZW3 files to the Kindle's `documents`; a temp folder `%TEMP%\keothaebook-…` (cleaned up); next to the script: `KeoThaEbook.log` (book names, conversion times, errors), `calibre-path.txt` (remembered Calibre location) and the drop shortcut.
+- **Reads** the books you drop and the Kindle's `documents` folder, plus KOReader's settings and book folder if present.
+- **Writes** books to the Kindle's `documents` or KOReader's book folder; a temp folder `%TEMP%\keothaebook-…` (cleaned up); next to the script: `KeoThaEbook.log` (book names, conversion times, errors), `calibre-path.txt` (remembered Calibre location) and the drop shortcut.
 - **Deletes** originals on the Kindle only when you pass `-RemoveOriginal`.
 - **Installs** software only if Calibre is missing **and** you type `2` (runs `winget install calibre.calibre`).
 - **Network:** sends no data anywhere, no telemetry, no ads. It only goes online when you choose `2` or `3`.

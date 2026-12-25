@@ -2,6 +2,23 @@
 
 Ghi lại các thay đổi của Kéo Thả Ebook. Bản mới nhất ở trên cùng.
 
+## [1.7] - chưa phát hành
+
+### Thêm mới
+- PDF có chữ được ghép lại câu văn trước khi chuyển: bỏ số trang và đầu trang lặp lại, nối câu bị cắt khi sang trang, đọc đúng thứ tự sách hai cột, giữ bảng có kẻ khung, tách chú thích và ô trích dẫn, có bìa và mục lục. Không ghép được thì tự dùng cách cũ. Muốn dùng cách cũ: `-OldPdf` / `--old-pdf`.
+- Tự chia sách khi Kindle có KOReader: EPUB, PDF scan, PDF khoá sao chép, PDF font cũ chép nguyên file vào thư mục sách của KOReader; còn lại vào `documents`. Máy không có KOReader thì mọi thứ vào `documents`. Tắt bằng `-NoSplit` / `--no-split`.
+- Thả thư mục: hiện danh sách trước, bấm Enter mới chép. Tài liệu ngắn được để lại, muốn chép thì gõ `T` hoặc thêm `-IncludeShort` / `--include-short`.
+- Nhận cả file AZW3 (chép nguyên file).
+- File mới `KeoThaEbook-sach.py`, chạy bằng Python có sẵn trong Calibre, dùng chung cho Windows, Linux và macOS.
+
+### Thay đổi
+- MOBI, PRC, AZW được chép nguyên file thay vì chuyển sang AZW3.
+- PDF scan, PDF khoá sao chép và PDF font cũ (VNI/TCVN3) được chép nguyên file, vì chuyển ra sẽ trống hoặc lỗi chữ.
+- Sách có DRM được báo và bỏ qua ngay từ đầu.
+
+### Sửa lỗi
+- Windows: thư mục có đường dẫn dài hơn 260 ký tự làm tool dừng ngang.
+
 ## [1.6] - 2026-12-25
 
 ### Thêm mới

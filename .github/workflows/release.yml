@@ -39,8 +39,8 @@ jobs:
       - name: Build zips
         run: |
           base="KeoThaEbook-$GITHUB_REF_NAME"
-          zip -X "$base.zip" KeoThaEbook.ps1 KeoThaEbook.bat README.md CHANGELOG.md LICENSE.txt
-          zip -X "$base-Linux-macOS.zip" KeoThaEbook.sh KeoThaEbook.command README-Linux-macOS.md CHANGELOG.md LICENSE.txt
+          zip -X "$base.zip" KeoThaEbook.ps1 KeoThaEbook.bat KeoThaEbook-sach.py README.md CHANGELOG.md LICENSE.txt
+          zip -X "$base-Linux-macOS.zip" KeoThaEbook.sh KeoThaEbook.command KeoThaEbook-sach.py README-Linux-macOS.md CHANGELOG.md LICENSE.txt
           unzip -l "$base.zip"; unzip -Z "$base-Linux-macOS.zip"
 
       - name: Create the release if needed and attach the zips

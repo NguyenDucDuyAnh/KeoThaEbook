@@ -1,4 +1,4 @@
-# Kéo Thả Ebook v1.6 cho Linux và macOS
+# Kéo Thả Ebook v1.7 cho Linux và macOS
 
 🇻🇳 Tiếng Việt · 🇬🇧 [English below](#english)
 
@@ -30,6 +30,12 @@ Nếu macOS hỏi quyền truy cập ổ rời hoặc thư mục Downloads thì 
 3. Kéo sách vào cửa sổ Terminal rồi bấm **Enter**. Nếu Terminal không nhận kéo thả thì dán đường dẫn vào.
 4. Thấy **`===> XONG`** thì bấm Enter để thoát, tháo ổ Kindle an toàn rồi mới rút cáp.
 
+**Kéo cả thư mục lẫn lộn:** tool hiện danh sách cuốn nào đi đâu rồi đợi bạn bấm **Enter** (gõ `K` để thôi, `T` để chép cả tài liệu ngắn).
+
+**Sách chép vào đâu:** Kindle bình thường thì vào `documents`. Kindle có cài KOReader thì EPUB và PDF scan được chép nguyên file vào thư mục sách của KOReader, tool tự nhận. PDF có chữ được ghép lại câu văn rồi mới chuyển sang AZW3.
+
+Nhớ để `KeoThaEbook-sach.py` cạnh `KeoThaEbook.sh`.
+
 **Dừng giữa chừng:** bấm **Q**, **Esc** hoặc **Ctrl+C**. Sách đã chép vẫn còn, cuốn đang dở không bị chép vào.
 
 ## Tuỳ chọn
@@ -38,6 +44,9 @@ Nếu macOS hỏi quyền truy cập ổ rời hoặc thư mục Downloads thì 
 ./KeoThaEbook.sh ~/Sach                         # chuyển cả thư mục
 ./KeoThaEbook.sh ~/Sach --exclude '*GIOI THIEU*'
 ./KeoThaEbook.sh --formats pdf                  # chuyển cả PDF đang có trên Kindle
+./KeoThaEbook.sh ~/Sach --include-short         # chép cả tài liệu ngắn trong thư mục
+./KeoThaEbook.sh ~/Sach --no-split              # dồn hết vào documents dù có KOReader
+./KeoThaEbook.sh a.pdf --old-pdf                # chuyển PDF theo cách cũ
 ./KeoThaEbook.sh --kindle /Volumes/Kindle       # chỉ định ổ Kindle
 ./KeoThaEbook.sh --remove-original --dry-run    # xem trước file gốc sẽ bị xoá
 ./KeoThaEbook.sh --help
@@ -58,5 +67,6 @@ Converts ebooks to **AZW3** with Calibre and copies them to a Kindle over USB. O
 - **Requirements:** [Calibre](https://calibre-ebook.com/download) (Flatpak/Snap installs are not detected) and a Kindle that shows up as a drive. Newer models that connect over MTP are not supported.
 - **macOS:** open Terminal, type `bash` and a space, drag `KeoThaEbook.sh` in, press Enter. Then drag books into the window and press Enter. Double-clicking `KeoThaEbook.command` also works after you allow it under System Settings → Privacy & Security.
 - **Linux:** mount the Kindle, run `./KeoThaEbook.sh`, drag books into the terminal, press Enter.
+- Dropping a folder lists where each book goes and waits for Enter (`K` cancels, `T` includes short files). With KOReader on the Kindle, EPUBs and scanned PDFs go to its book folder unchanged. Keep `KeoThaEbook-sach.py` next to the script.
 - `===> XONG` means done. Press Enter on an empty line to quit, then eject the Kindle. **Q**, **Esc** or **Ctrl+C** stops safely.
 - Options: `./KeoThaEbook.sh --help`. The tool sends no data anywhere and does not remove DRM.
