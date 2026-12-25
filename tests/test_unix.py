@@ -172,6 +172,10 @@ check(not list(kindle2.rglob("*.stktmp")), "No half-copied files")
 code, out = run("--kindle", kindle2, mixed)
 check("cần chép 2." in out, "Second run skips books in both places", out)   # còn lại: ghi chú ngắn và sách có DRM
 
+shutil.copy(mixed / "con" / "Truyện 'hay' [1].epub", docs2 / "Có sẵn.epub")
+code, out = run("--kindle", kindle2)
+check((docs2 / "Có sẵn.azw3").exists() and not (ko / "Có sẵn.epub").exists(), "Scan mode converts in place, never moves books to KOReader", out)
+
 z = work / "xem.htmlz"
 convert(docs2 / "Sách chữ.azw3", z)
 body = zipfile.ZipFile(z).read("index.html").decode("utf-8")

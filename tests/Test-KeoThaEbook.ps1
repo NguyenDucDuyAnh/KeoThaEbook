@@ -196,6 +196,9 @@ if (-not $Calibre) {
         $good = @($paras | Where-Object { $got -contains $_ }).Count
         Check ($good -ge 114) "PDF paragraphs survive page breaks ($good/120)"
     }
+    Copy-Item -LiteralPath (Join-Path $mixed "$viName.epub") -Destination (Join-Path $docs2 'Already there.epub')
+    $r = Invoke-Tool @('-KindleRoot', $k2)
+    Check ((Test-Path -LiteralPath (Join-Path $docs2 'Already there.azw3')) -and -not (Test-Path -LiteralPath (Join-Path $ko 'Already there.epub'))) 'Scan mode converts in place, never moves books to KOReader'
     $r = Invoke-Tool @($mixed, '-KindleRoot', $k2, '-NoSplit', '-RemoveOriginal')
     Check (Test-Path -LiteralPath (Join-Path $docs2 'Text book.azw3')) '-RemoveOriginal never deletes AZW3 files'
     $r = Invoke-Tool @($mixed, '-KindleRoot', $k2, '-NoSplit', '-Force')

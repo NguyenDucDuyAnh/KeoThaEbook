@@ -610,7 +610,8 @@ def classify(kind,path,o):
 
 def main(a):
     if len(a)>=3 and a[0]=="xep":
-        o=dict(ko="--koreader" in a,scan="--quet" in a,short="--ca-ngan" in a,oldpdf="--pdf-cu" in a)
+        scan="--quet" in a      # quét sách có sẵn trên Kindle: chỉ chuyển tại chỗ, không chia sang KOReader
+        o=dict(ko="--koreader" in a and not scan,scan=scan,short="--ca-ngan" in a,oldpdf="--pdf-cu" in a)
         L=[x.split("\t",1) for x in open(a[1],encoding="utf-8-sig").read().split("\n") if "\t" in x]; done=[0]
         def one(x):
             r=classify(x[0],x[1].rstrip("\r"),o); done[0]+=1; progress(100*done[0]//len(L)); return r
