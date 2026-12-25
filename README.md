@@ -8,9 +8,9 @@ Lý do cần tool này: chép file EPUB, Word... vào Kindle qua cáp thì Kindl
 
 > 🐧 🍎 Dùng **Linux hoặc macOS**? Xem [hướng dẫn riêng](README-Linux-macOS.md). Phần dưới đây dành cho Windows.
 
-[![Video giới thiệu Kéo Thả Ebook v1.7](https://github.com/NguyenDucDuyAnh/KeoThaEbook/raw/video/v1.7/anh-bia.jpg)](https://github.com/NguyenDucDuyAnh/KeoThaEbook/blob/video/v1.7/KeoThaEbook-v1.7-16x9.mp4)
+[![Video giới thiệu Kéo Thả Ebook v1.7](https://raw.githubusercontent.com/NguyenDucDuyAnh/KeoThaEbook/refs/heads/video/v1.7/anh-bia.jpg)](https://raw.githubusercontent.com/NguyenDucDuyAnh/KeoThaEbook/refs/heads/video/v1.7/KeoThaEbook-v1.7-16x9.mp4)
 
-▶️ Video giới thiệu 38 giây: [bản ngang](https://github.com/NguyenDucDuyAnh/KeoThaEbook/blob/video/v1.7/KeoThaEbook-v1.7-16x9.mp4) · [bản dọc](https://github.com/NguyenDucDuyAnh/KeoThaEbook/blob/video/v1.7/KeoThaEbook-v1.7-9x16.mp4)
+▶️ Video giới thiệu 38 giây, bấm để tải về xem (7 MB): [bản ngang](https://raw.githubusercontent.com/NguyenDucDuyAnh/KeoThaEbook/refs/heads/video/v1.7/KeoThaEbook-v1.7-16x9.mp4) · [bản dọc](https://raw.githubusercontent.com/NguyenDucDuyAnh/KeoThaEbook/refs/heads/video/v1.7/KeoThaEbook-v1.7-9x16.mp4)
 
 ## 📥 Tải về
 

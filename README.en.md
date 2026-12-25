@@ -10,9 +10,9 @@ Why: if you copy an EPUB or Word file to a Kindle over USB, the Kindle can't ope
 
 > 🐧 🍎 On **Linux or macOS**? See the [separate guide](README-Linux-macOS.md#english). The rest of this page is for Windows.
 
-[![Kéo Thả Ebook v1.7 intro video](https://github.com/NguyenDucDuyAnh/KeoThaEbook/raw/video/v1.7/anh-bia.jpg)](https://github.com/NguyenDucDuyAnh/KeoThaEbook/blob/video/v1.7/KeoThaEbook-v1.7-16x9.mp4)
+[![Kéo Thả Ebook v1.7 intro video](https://raw.githubusercontent.com/NguyenDucDuyAnh/KeoThaEbook/refs/heads/video/v1.7/anh-bia.jpg)](https://raw.githubusercontent.com/NguyenDucDuyAnh/KeoThaEbook/refs/heads/video/v1.7/KeoThaEbook-v1.7-16x9.mp4)
 
-▶️ 38-second intro video (in Vietnamese): [landscape](https://github.com/NguyenDucDuyAnh/KeoThaEbook/blob/video/v1.7/KeoThaEbook-v1.7-16x9.mp4) · [portrait](https://github.com/NguyenDucDuyAnh/KeoThaEbook/blob/video/v1.7/KeoThaEbook-v1.7-9x16.mp4)
+▶️ 38-second intro video in Vietnamese, click to download (7 MB): [landscape](https://raw.githubusercontent.com/NguyenDucDuyAnh/KeoThaEbook/refs/heads/video/v1.7/KeoThaEbook-v1.7-16x9.mp4) · [portrait](https://raw.githubusercontent.com/NguyenDucDuyAnh/KeoThaEbook/refs/heads/video/v1.7/KeoThaEbook-v1.7-9x16.mp4)
 
 ## 📥 Download
 
