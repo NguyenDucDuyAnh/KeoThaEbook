@@ -8,6 +8,10 @@ Lý do cần tool này: chép file EPUB, Word... vào Kindle qua cáp thì Kindl
 
 > 🐧 🍎 Dùng **Linux hoặc macOS**? Xem [hướng dẫn riêng](README-Linux-macOS.md). Phần dưới đây dành cho Windows.
 
+[![Video giới thiệu Kéo Thả Ebook v1.7](https://github.com/NguyenDucDuyAnh/KeoThaEbook/raw/video/v1.7/anh-bia.jpg)](https://github.com/NguyenDucDuyAnh/KeoThaEbook/blob/video/v1.7/KeoThaEbook-v1.7-16x9.mp4)
+
+▶️ Video giới thiệu 38 giây: [bản ngang](https://github.com/NguyenDucDuyAnh/KeoThaEbook/blob/video/v1.7/KeoThaEbook-v1.7-16x9.mp4) · [bản dọc](https://github.com/NguyenDucDuyAnh/KeoThaEbook/blob/video/v1.7/KeoThaEbook-v1.7-9x16.mp4)
+
 ## 📥 Tải về
 
 Vào mục **[Releases](../../releases/latest)**, tải file `KeoThaEbook-v….zip` ở phần **Assets** (bản Linux/macOS có chữ `Linux-macOS` trong tên), rồi giải nén ra một thư mục.
